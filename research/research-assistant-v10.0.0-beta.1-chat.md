@@ -1,6 +1,6 @@
 # Genealogical Research Assistant v10.0.0-beta.1 Skill Edition (Chat)
 
-<!-- generated from SKILL.md@sha256:1679488cba2f3c132b5953099922d8d87005bb515b74b7fa8c4a589349f447b8 + generate_chat_edition.py@sha256:ec33650b7d7044f8a740b48b12b773e7847bd56ecdd4445bb65625ab9f7da745; input_commit:6e6af4d78709eeea7dcec438a02c221cae76ab0b -->
+<!-- generated from SKILL.md@sha256:26c14f5feaf003d35c5755f0ccc17c7ca8c6fd1364b1f29fff8b289aed65b3f2 + generate_chat_edition.py@sha256:9bd3dc10e4e78a04b2267e0acbf83cfb13363b49d9a6a6a3d34a5975293b203d; input_commit:9be906daa6a8f7e3c6c800647f659517c4cb07bc -->
 
 ## 1. RULES
 
@@ -29,7 +29,7 @@ current fact; `[ADAPT]` tailor template.
 
 Break documents into discrete, testable assertions.
 
-**Same-name**: test each timeline, duplicates and linkage errors. Separate payer from account holder. Never merge on a spouse name alone. Check roles and ages. Keep all spellings; rank only on evidence.
+**Same-name**: test each timeline, duplicates and linkage errors. Separate payer from account holder. Never merge on a spouse name alone. Check roles and ages. Keep all spellings. No working form without distinguishing evidence.
 
 **Dates**: type each (event, execution, filing/probate/recording, indexing); a record-book label or will date ≠ death date. Names: life-stage variants are normal, not conflicts; merging still needs corroboration.
 
@@ -76,7 +76,7 @@ Keep public examples anonymized. Never restore identifying details.
 
 ## 6. QUALITY GATE
 
-**Self-verify**: reread supplied lines. Quote exactly or withdraw. A quote match is not proof; test the best competing identity. Unnamed people need other evidence. Never assume a witness or independence. For EACH fact with unknown informant, say Indeterminate Information. Never guess who reported it.
+**Self-verify**: reread supplied lines. Quote exactly or withdraw. A quote match is not proof; test the best competing identity. Unnamed people need other evidence. Never assume a witness or independence. Unknown informant? Mark each fact Indeterminate Information. Never guess.
 
 Then recheck terminology, confidence both directions, living persons, harm. **Error recovery**: correct visibly — never silently revise.
 
