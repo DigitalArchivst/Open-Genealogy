@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Smoke-test a published GRA release without mutating its assets.
 
-The check deliberately resolves one exact version tag. It compares the two
-expected GRA assets with GitHub's release metadata and with the integrity text
-printed in the release notes, downloads and hashes both assets, validates the
-Agent Skill package, and rejects public documentation that routes readers
-through the repository-wide ``/releases/latest`` alias.
+The check deliberately resolves one exact version tag (stable ``vX.Y.Z`` or
+release candidate ``vX.Y.Z-rc.N``). It compares the two expected GRA assets
+with GitHub's release metadata and with the integrity text printed in the
+release notes, enforces prerelease status consistency for RC tags, downloads
+and hashes both assets, validates the Agent Skill package and paired Chat
+edition heading, and rejects public documentation that routes readers through
+the repository-wide ``/releases/latest`` alias.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import stat
 import sys
 import tempfile
 import zipfile
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
@@ -26,7 +29,12 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
-from validate_gra_skill_zip import validate as validate_skill
+from validate_gra_skill_zip import (
+    VERSION_TOKEN_PATTERN,
+    expected_files_for_version,
+    is_prerelease_version,
+    validate as validate_skill,
+)
 
 
 DEFAULT_REPOSITORY = "DigitalArchivst/Open-Genealogy"
@@ -41,8 +49,13 @@ IGNORED_DIRECTORIES = {
     "__pycache__",
 }
 LATEST_RELEASE_TOKEN = "/releases/latest"
-TAG_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
+TAG_RE = re.compile(rf"^v(?P<version>{VERSION_TOKEN_PATTERN})$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+CHAT_HEADING_RE = re.compile(
+    r"^# Genealogical Research Assistant "
+    rf"v(?P<version>{VERSION_TOKEN_PATTERN}) Skill Edition \(Chat\)$",
+    re.M,
+)
 
 
 class ReleaseIntegrityError(RuntimeError):
@@ -59,11 +72,12 @@ class IntegrityRecord:
 
 
 def version_from_tag(tag: str) -> str:
-    """Return the X.Y.Z token from an exact GRA release tag."""
+    """Return the X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N token from an exact GRA release tag."""
     match = TAG_RE.fullmatch(tag)
     if not match:
         raise ReleaseIntegrityError(
-            f"GRA release tag must have exact form vX.Y.Z, got {tag!r}"
+            "GRA release tag must have exact form vX.Y.Z, vX.Y.Z-beta.N or vX.Y.Z-rc.N, "
+            f"got {tag!r}"
         )
     return match.group("version")
 
@@ -78,7 +92,7 @@ def expected_asset_names(tag: str) -> tuple[str, str]:
 
 
 def github_api_request(url: str) -> Request:
-    """Authenticate only the initial request to the GitHub API."""
+    """Authenticate only the initial HTTPS request to the GitHub API."""
     location = urlsplit(url)
     if location.scheme != "https" or location.netloc != "api.github.com":
         raise ReleaseIntegrityError("Expected an HTTPS GitHub API URL")
@@ -107,6 +121,27 @@ def fetch_json(url: str) -> dict[str, Any]:
     return payload
 
 
+def validate_release_metadata(release: dict[str, Any], tag: str) -> None:
+    """Verify tag match, non-draft status, and prerelease flag integrity."""
+    version = version_from_tag(tag)
+    if release.get("tag_name") != tag:
+        raise ReleaseIntegrityError(
+            f"GitHub resolved tag {release.get('tag_name')!r}, expected {tag!r}"
+        )
+    if release.get("draft"):
+        raise ReleaseIntegrityError(f"Release {tag} is still a draft")
+
+    prerelease = release.get("prerelease")
+    if is_prerelease_version(version) and prerelease is not True:
+        raise ReleaseIntegrityError(
+            f"Prerelease {tag} must be marked prerelease=true on GitHub"
+        )
+    if not is_prerelease_version(version) and prerelease is not False:
+        raise ReleaseIntegrityError(
+            f"Stable release {tag} must not be marked prerelease=true on GitHub"
+        )
+
+
 def fetch_release(repository: str, tag: str) -> dict[str, Any]:
     """Resolve a release only by its exact tag, never by a latest alias."""
     if repository.count("/") != 1:
@@ -118,12 +153,7 @@ def fetch_release(repository: str, tag: str) -> dict[str, Any]:
         f"{repository}/releases/tags/{quote(tag, safe='')}"
     )
     release = fetch_json(endpoint)
-    if release.get("tag_name") != tag:
-        raise ReleaseIntegrityError(
-            f"GitHub resolved tag {release.get('tag_name')!r}, expected {tag!r}"
-        )
-    if release.get("draft"):
-        raise ReleaseIntegrityError(f"Release {tag} is still a draft")
+    validate_release_metadata(release, tag)
     return release
 
 
@@ -235,8 +265,12 @@ def assert_no_public_latest_release_references(root: Path) -> None:
 
 
 def download_asset(url: str, destination: Path) -> None:
-    """Download one immutable release asset to a temporary path."""
-    request = Request(url, headers={"User-Agent": "Open-Genealogy-GRA-release-integrity"})
+    """Download one immutable public release asset anonymously over HTTPS."""
+    if urlsplit(url).scheme != "https":
+        raise ReleaseIntegrityError(f"Expected an HTTPS asset download URL: {url}")
+    request = Request(
+        url, headers={"User-Agent": "Open-Genealogy-GRA-release-integrity"}
+    )
     try:
         with urlopen(request, timeout=60) as response, destination.open("wb") as handle:
             while chunk := response.read(1024 * 1024):
@@ -291,14 +325,78 @@ def safely_extract_zip(archive_path: Path, destination: Path) -> None:
         archive.extractall(destination)
 
 
+def assert_exact_archive_manifest(archive_path: Path, version: str) -> None:
+    """Verify exact complete ZIP member names and count before extraction."""
+    expected_names = {
+        f"gra/{relative}" for relative in expected_files_for_version(version)
+    }
+    with zipfile.ZipFile(archive_path) as archive:
+        member_names = [info.filename for info in archive.infolist()]
+
+    duplicates = sorted(
+        name for name, count in Counter(member_names).items() if count > 1
+    )
+    if duplicates:
+        raise ReleaseIntegrityError(
+            "Duplicate member filename(s) in Agent Skill ZIP: "
+            + ", ".join(duplicates)
+        )
+
+    actual_set = set(member_names)
+    unexpected = sorted(actual_set - expected_names)
+    missing = sorted(expected_names - actual_set)
+    if unexpected or missing or len(member_names) != len(expected_names):
+        details: list[str] = []
+        if missing:
+            details.append("missing: " + ", ".join(missing))
+        if unexpected:
+            details.append("unexpected: " + ", ".join(unexpected))
+        raise ReleaseIntegrityError(
+            f"Agent Skill ZIP archive manifest mismatch for v{version} "
+            f"(expected {len(expected_names)} exact members, found {len(member_names)}): "
+            + "; ".join(details)
+        )
+
+
 def validate_agent_zip(archive_path: Path, version: str, stage: Path) -> None:
-    """Extract and run the repository's exact runtime-package validator."""
+    """Verify exact archive manifest, extract safely, and run runtime validator."""
+    assert_exact_archive_manifest(archive_path, version)
     safely_extract_zip(archive_path, stage)
     errors = validate_skill(stage / "gra", expected_version=version)
     if errors:
         raise ReleaseIntegrityError(
             "Downloaded Agent Skill ZIP failed runtime validation:\n- "
             + "\n- ".join(errors)
+        )
+
+
+def validate_chat_artifact(chat_path: Path, version: str) -> None:
+    """Verify the paired Chat Edition declares the exact release version."""
+    try:
+        text = chat_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as error:
+        raise ReleaseIntegrityError(
+            f"Downloaded Chat Edition is not valid UTF-8: {chat_path.name}"
+        ) from error
+
+    if len(text) >= 8000:
+        raise ReleaseIntegrityError("Chat Edition must be under 8000 characters")
+    if not text.strip():
+        raise ReleaseIntegrityError(
+            f"Downloaded Chat Edition is empty: {chat_path.name}"
+        )
+
+    match = CHAT_HEADING_RE.search(text)
+    if not match:
+        raise ReleaseIntegrityError(
+            f"Downloaded Chat Edition {chat_path.name} is missing a valid "
+            f"v{version} Skill Edition (Chat) heading"
+        )
+    found = match.group("version")
+    if found != version:
+        raise ReleaseIntegrityError(
+            f"Downloaded Chat Edition {chat_path.name} declares version "
+            f"{found}; expected {version}"
         )
 
 
@@ -321,9 +419,87 @@ def asset_download_urls(
     return urls
 
 
+def verify_paired_release_assets(
+    release: dict[str, Any],
+    tag: str,
+    source_root: Path,
+    downloaded: dict[str, Path],
+    stage_root: Path,
+) -> dict[str, IntegrityRecord]:
+    """Validate release metadata, notes, paired asset digests, and contents."""
+    version = version_from_tag(tag)
+    agent_name, chat_name = expected_asset_names(tag)
+    asset_names = (agent_name, chat_name)
+
+    assert_no_public_latest_release_references(source_root)
+    validate_release_metadata(release, tag)
+    notes = release_note_records(release, asset_names)
+    metadata = metadata_records(release, asset_names)
+    compare_records(notes, metadata)
+
+    for name in asset_names:
+        if name not in downloaded:
+            raise ReleaseIntegrityError(f"Downloaded asset is missing: {name}")
+        assert_download_matches(downloaded[name], metadata[name])
+
+    validate_agent_zip(downloaded[agent_name], version, stage_root)
+    validate_chat_artifact(downloaded[chat_name], version)
+    return metadata
+
+
+# Packaging tags have one ZIP and retain a separately versioned runtime.
+# Pin the baseline explicitly. Unknown pairs require a reviewed mapping.
+COMPONENTS = {"gra-agent-packager-v9.2.1": ("gra-skill-v9.2.1.zip", "v9.2.0")}
+
+
+def compare_runtime_files(component: Path, baseline: Path, version: str) -> None:
+    """Require exact member names and uncompressed bytes, including line endings."""
+    for path in (component, baseline):
+        assert_exact_archive_manifest(path, version)
+    with zipfile.ZipFile(component) as new, zipfile.ZipFile(baseline) as old:
+        for name in old.namelist():
+            if new.read(name) != old.read(name):
+                raise ReleaseIntegrityError(f"Packaging release changed runtime file {name}")
+
+
+def check_component(repository: str, tag: str) -> None:
+    """Verify a published packaging-only release against the pinned product ZIP."""
+    if tag not in COMPONENTS:
+        raise ReleaseIntegrityError(f"No approved runtime mapping for {tag}")
+    name, baseline_tag = COMPONENTS[tag]
+    component = fetch_json(
+        f"https://api.github.com/repos/{repository}/releases/tags/{quote(tag, safe='')}"
+    )
+    if (component.get("tag_name") != tag or component.get("draft") is not False
+            or component.get("prerelease") is not False):
+        raise ReleaseIntegrityError(f"Unexpected component release metadata for {tag}")
+    matches = re.findall(
+        rf"(?m)^\|\s*`{re.escape(name)}`\s*\|\s*([\d,]+)\s*\|\s*`([a-f0-9]{{64}})`\s*\|\s*$",
+        component.get("body") or "",
+    )
+    if len(matches) != 1:
+        raise ReleaseIntegrityError("Expected one component integrity row")
+    size, digest = matches[0]
+    records = metadata_records(component, [name])
+    compare_records({name: IntegrityRecord(name, int(size.replace(",", "")), digest)}, records)
+    baseline = fetch_release(repository, baseline_tag)
+    old_name, _ = expected_asset_names(baseline_tag)
+    old_records = metadata_records(baseline, [old_name])
+    compare_records(release_note_records(baseline, [old_name]), old_records)
+    with tempfile.TemporaryDirectory(prefix="gra-component-") as temp:
+        root = Path(temp)
+        for release, asset, record in [(component, name, records[name]),
+                                       (baseline, old_name, old_records[old_name])]:
+            download_asset(asset_download_urls(release, [asset])[asset], root / asset)
+            assert_download_matches(root / asset, record)
+        compare_runtime_files(root / name, root / old_name, version_from_tag(baseline_tag))
+    print(f"Packaging integrity passed: {tag} matches {baseline_tag}")
+
+
 def run_check(repository: str, tag: str, source_root: Path) -> None:
     """Run the complete read-only release-integrity smoke test."""
-    version = version_from_tag(tag)
+    if tag.startswith("gra-agent-packager-"):
+        return check_component(repository, tag)
     asset_names = expected_asset_names(tag)
     assert_no_public_latest_release_references(source_root)
 
@@ -339,10 +515,13 @@ def run_check(repository: str, tag: str, source_root: Path) -> None:
         for name in asset_names:
             path = temp_root / name
             download_asset(urls[name], path)
-            assert_download_matches(path, metadata[name])
             downloaded[name] = path
-        validate_agent_zip(
-            downloaded[asset_names[0]], version, temp_root / "extracted"
+        verify_paired_release_assets(
+            release,
+            tag,
+            source_root,
+            downloaded,
+            temp_root / "extracted",
         )
 
     print(f"GRA release integrity check passed: {repository} {tag}")
@@ -363,7 +542,10 @@ def main() -> int:
     parser.add_argument(
         "--tag",
         required=True,
-        help="Exact GRA release tag in vX.Y.Z form; latest aliases are forbidden.",
+        help=(
+            "Exact GRA release tag in vX.Y.Z, vX.Y.Z-beta.N or vX.Y.Z-rc.N form; "
+            "latest aliases are forbidden."
+        ),
     )
     parser.add_argument(
         "--source-root",

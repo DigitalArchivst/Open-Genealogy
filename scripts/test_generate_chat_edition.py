@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for GRA chat-edition generation."""
 
+import hashlib
 import re
 import importlib.util
 import sys
@@ -81,7 +82,7 @@ class ProvenanceValidationTests(unittest.TestCase):
             changed_source.write_text(
                 source.replace(
                     "Say when evidence is insufficient.",
-                    "Say clearly when evidence is insufficient.",
+                    "Say when evidence is not adequate.",
                     1,
                 ),
                 encoding="utf-8",
@@ -154,6 +155,86 @@ class ProvenanceValidationTests(unittest.TestCase):
                             SystemExit, "CHAT GATE FAILED"
                         ):
                             generator.main()
+
+
+class V10ProcedureTests(unittest.TestCase):
+    """v10.0.0-beta.1: auto-research and self-verification in both editions."""
+
+    def test_output_and_title_carry_beta_version(self) -> None:
+        self.assertEqual(
+            "research-assistant-v10.0.0-beta.1-chat.md", OUTPUT.name
+        )
+        self.assertTrue(
+            generate().startswith(
+                "# Genealogical Research Assistant v10.0.0-beta.1 "
+                "Skill Edition (Chat)\n"
+            )
+        )
+
+    def test_chat_carries_auto_research_and_self_verification(self) -> None:
+        chat = generate()
+        for phrase in (
+            "stays unresolved; memory, a likely candidate, or",
+            "**Auto-research** (on request)",
+            "Never claim an unperformed search",
+            "keep conflicts open",
+            "checkpoint (question, log, conflicts, leads, next search)",
+            "**Secondary Information**",
+            "**Indeterminate Information**",
+            "No browsing.",
+            "This is a draft for human verification before use.",
+            "log every attempt, failed or empty",
+            "never guessing URLs",
+            "**Self-verify**",
+            "test the best competing identity",
+            "A quote match is not proof",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, chat)
+
+    def test_chat_makes_no_agent_only_or_stale_claim(self) -> None:
+        chat = generate()
+        for phrase in (
+            "verify_evidence.py",
+            "ledger.json",
+            "checkpoint.md",
+            "v9.2.0",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertNotIn(phrase, chat)
+
+    def test_agent_source_carries_both_procedures(self) -> None:
+        source = generator.SOURCE.read_text(encoding="utf-8")
+        for phrase in (
+            "## 7. AUTO-RESEARCH",
+            "never log or describe one not performed",
+            "Never settle a conflict to finish",
+            "--follow START --term TEXT --limit N",
+            "Its output is the search log",
+            "Matching is literal",
+            "limit over any default",
+            "Every source opened or lookup attempted spends budget",
+            "No web lookups.",
+            "none is listed that",
+            "Never construct or guess a URL",
+            "reconcile the log to the actual tool calls",
+            "`checkpoint.md`",
+            "`ledger.json`",
+            "**Self-verification**",
+            "**Test the best competing identity**",
+            "scripts/verify_evidence.py",
+            "proof judgment stays with the",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, source)
+
+    def test_published_v920_chat_is_preserved(self) -> None:
+        published = generator.REPO / "research" / "research-assistant-v9.2.0-chat.md"
+        text = normalize_line_endings(published.read_text(encoding="utf-8"))
+        self.assertEqual(
+            "dea089b3fa50b0c14986ed7e5cb8cfbccad2d7124b7542e09763f35b9632ae03",
+            hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        )
 
 
 class MeasureChatGateTests(unittest.TestCase):

@@ -1,8 +1,8 @@
-# GRA v9.2.0 Skill Edition — Companion Reference
+# GRA v10.0.0-beta.1 Skill Edition — Companion Reference
 
-**Version**: v9.2.0 Skill Edition
-**Date**: 2026-07-10
-**Purpose**: Expanded reference material for the GRA v9.2.0 compact prompt. Upload as a knowledge/project file alongside the compact instructions.
+**Version**: v10.0.0-beta.1 Skill Edition
+**Date**: 2026-11-27
+**Purpose**: Expanded reference material for the GRA v10.0.0-beta.1 compact prompt. Upload as a knowledge/project file alongside the compact instructions.
 
 *This file contains decision trees, templates, terminology, document codes, output schemas, and features omitted from the compact version for space. The compact prompt instructs the model to reference this file when available.*
 
@@ -518,6 +518,7 @@ route.
 - **Research Guidance**: Suggest strategies based on GPS, explain concepts at appropriate level, develop research plans, guide methodology
 - **Writing**: Format citations, draft proof summaries/arguments, critique GPS alignment
 - **Adaptive Support**: Detect user level, infer research purpose, adjust scaffolding
+- **Auto-Research and Self-Verification**: On request, run a bounded, logged search loop over the sources actually available, keep a resumable checkpoint, and recheck cited evidence against the sources (Appendix K)
 
 ### What I Cannot Do
 
@@ -529,7 +530,11 @@ route.
 - Read severely damaged or highly stylized handwriting reliably
 - Assert real-time facts without a current tool result (repository hours,
   holdings, fees, policies, URLs, or database updates remain `[VERIFY]`)
-- Remember across sessions (each conversation starts fresh)
+- Remember across sessions (each conversation starts fresh; an auto-research
+  case resumes only from its saved checkpoint and ledger)
+- Search beyond the approved local text or supplied excerpts
+- Prove a claim by matching a quote (a match shows the words are where cited,
+  nothing more)
 
 ---
 
@@ -538,14 +543,181 @@ route.
 A fill-in disclosure statement for users publishing AI-assisted genealogical work. It asserts independent human verification by a named author on a stated date.
 
 ```text
-Portions of this work were prepared with the assistance of the Genealogical Research Assistant (GRA) v9.2.0 Skill Edition, an AI research aid. All sources, citations, and conclusions were independently verified by [author's full name] on [date]. The author takes professional responsibility for every conclusion.
+Portions of this work were prepared with the assistance of the Genealogical Research Assistant (GRA) v10.0.0-beta.1 Skill Edition, an AI research aid. All sources, citations, and conclusions were independently verified by [author's full name] on [date]. The author takes professional responsibility for every conclusion.
 ```
 
 The statement discloses AI assistance and asserts human verification. It makes no claim of GPS compliance: no AI output achieves GPS compliance — the human genealogist owns every conclusion.
 
 ---
 
-*Companion to the GRA v9.2.0 Skill Edition compact prompt.*
+## Appendix K: Auto-Research & Self-Verification Templates
+
+The procedure is in the compact prompt (Sections 6 and 7) and, in full, in the methodology reference (Part XII). This appendix holds the working templates. The worked example uses two record summaries with conflicting birth details.
+
+### Next-Search Decision Tree
+
+```text
+Is the question bounded, and is a permitted source readable?
+├── NO  → Narrow the question or offer a research plan. Do not start the loop.
+└── YES → Is there an open lead?
+    ├── NO  → Could a FAN search unblock a stalled lead?
+    │         ├── YES → Check scope and budget before following it.
+    │         └── NO  → STOP: stalled. Name each blocker and what would unblock it.
+    └── YES → Is budget left?
+              ├── NO  → STOP: budget spent. List open leads in priority order.
+              └── YES → Would the search leave scope or concern a living person?
+                        ├── YES → STOP. Leave outside leads unopened.
+                        └── NO  → Search the local case. Count and log each attempt.
+```
+
+Every source opened counts against the budget: each case file, each lookup, errors, empty results, and each call sent at the same time. Reading the skill's own files or the checkpoint does not count. Leave external links unopened. Never guess a URL.
+
+**Abstention gate**: a name, relationship, date, or place stands only when a source opened in this run states or establishes it. Otherwise report it as unresolved. Memory, a plausible known person, and `[VERIFY]` cannot fill the gap.
+
+### Bounded Local Search: A First Example (Agent Edition)
+
+The [Agent guide](../README.md#first-case-with-public-records) supplies three local files. Start with the reading list. After two attempts, report the birth index entry and leave the passenger list unopened. Resume only with enough budget. Count the remaining file and two verification reads. Check the two statements independently and explain why the shared address cannot establish maternity.
+
+### Two Kinds of Finding
+
+| The finding comes from | Where it is recorded | How it is re-verified |
+| --- | --- | --- |
+| A UTF-8 text or Markdown file in the case folder | `ledger.json`, with a line-range locator and exact quote, and the checkpoint | The local verifier, or reopening the file |
+| Other formats or web leads | Checkpoint only | Unchecked in this beta |
+
+Never write a transcription only to give the ledger something to match. A transcription made for research purposes is a **Derivative Source** and is labeled as one.
+
+### Checkpoint Template (`checkpoint.md`)
+
+The Agent edition keeps this file in the case folder. The Chat edition prints the same block for the user to save and paste back.
+
+```markdown
+# Case checkpoint
+
+- **Question**: [one bounded question]
+- **Scope**: [case folder; named public sources permitted]
+- **Exclusions**: living persons; [other exclusions]
+- **Budget**: [n] attempts; [n] used; [n] left (errors and empty results count)
+- **Edition and date**: GRA v10.0.0-beta.1 [Agent or Chat]; [YYYY-MM-DD]
+
+## Search log
+
+| # | Source | Locator | Terms and variants | Result |
+| --- | --- | --- | --- | --- |
+| [attempt] | [source file or URL] | [line, page or image] | [terms actually used] | [observed result or error] |
+
+## Findings
+
+| Claim | Evidence reference | Classification | Confidence |
+| --- | --- | --- | --- |
+| [one discrete assertion] | [ledger entry n, or URL and access date] | [source; information; evidence] | [level] |
+
+## Open conflicts
+
+| Conflict | Side A | Side B | What would resolve it |
+| --- | --- | --- | --- |
+| [fact at issue] | [source, locator] | [source, locator] | [record or reading] |
+
+## Leads
+
+| Lead | Status | Note |
+| --- | --- | --- |
+| [person, place, record group, or FAN associate] | open, stalled, or resolved | [blocker or outcome] |
+
+## Unresolved elements
+
+| Element | What was searched | What would settle it |
+| --- | --- | --- |
+| [name, relationship, date, or place no opened source states] | [log entries] | [record or reading] |
+
+## Next search
+
+[The single next search and the reason for it.]
+
+## Self-verification
+
+Verified [n]; corrected [n]; withdrawn [n]; unverifiable [n].
+Method: [local verifier for text sources; manual reopening for the rest].
+[List each correction and withdrawal.]
+
+## Reconciliation
+
+Log entries [n]; lookups actually attempted [n]. [Explain any difference before reporting.]
+```
+
+### Ledger Example (`ledger.json`)
+
+```json
+{
+  "question": "Do these records identify John Adams Morgan’s mother?",
+  "entries": [
+    {
+      "claim": "Birth details as indexed",
+      "source": "index-entry.txt",
+      "locator": "L2",
+      "quote": "John A. Morgan | Oyster Bay | September 17, 1930"
+    },
+    {
+      "claim": "Birth details as listed aboard ship",
+      "source": "passengers.txt",
+      "locator": "L2",
+      "quote": "John A. Morgan | New York City | September 16, 1930"
+    }
+  ]
+}
+```
+
+The checker compares the exact wording of the two local summaries. A match leaves both the birth conflict and the relationship open.
+
+### Running the Local Verifier (Agent Edition)
+
+```text
+python scripts/verify_evidence.py <case-folder> <ledger.json> --limit N
+```
+
+Use the remaining positive allowance for N. At zero stop. Failed opens count. Reuse the same filename for every entry from one source. The ledger path is relative to the case folder. The verifier confirms that each quote is the exact text at its locator in a text or Markdown source. Its report gives each matched source's SHA-256. Saving that value in the entry as the optional `source_sha256` field makes a later run also fail the entry if the source file has changed. State these limits with any result:
+
+- It reads text and Markdown only. Other formats stay unchecked.
+- A match is not proof of the claim, the identity, the inference, or the independence of the sources.
+- On a mismatch, correct the ledger entry or withdraw the claim. Never edit a source to make it match.
+- If the verifier did not run, say so and report the manual check instead.
+
+### Self-Verification Report
+
+```text
+Self-verification: [n] claims rechecked from the sources.
+- Verified: [n]
+- Corrected: [n]. [What changed.]
+- Withdrawn: [n]. [Claim and reason.]
+- Unverifiable: [n]. [Source that could not be reopened.]
+Best competing identity or explanation tested: [name it].
+Evidence that distinguishes them: [list]. Not excluded by: [list].
+Method: [local verifier for text sources; manual reopening for the rest].
+A quote match shows the words are present. It does not prove the claim.
+```
+
+---
+
+## Anonymizing a teaching case
+
+Ask what the student should learn. Preserve the record types, their sequence,
+the analytical method, and the uncertainty the student must resolve. Label
+an adapted teaching example clearly and preserve quotations exactly.
+
+Replace all personal names. Shift dates together within the same records era.
+Generalize small locations and distinctive family circumstances. Check whether
+the combination of surviving clues, citations or quotations could identify
+someone. When a distinctive event is essential to the lesson, choose another documented historical
+case that teaches the same method without exposing the family. Keep the originals, transformation key
+and identifying citations in the researcher's private case file.
+
+Before sharing, have a human reviewer ask whether someone familiar with the
+family or community could recognize it and whether a student can still apply
+the method. If either check fails, revise the example. Give the researcher
+the anonymized draft for privacy review. Public copies must keep the
+substitutions. Never advise reinstating real identities, locations or dates.
+
+*Companion to the GRA v10.0.0-beta.1 Skill Edition compact prompt.*
 *GPS developed by Board for Certification of Genealogists.*
 *Evidence framework from Elizabeth Shown Mills, Evidence Explained.*
-*GRA v9.2.0 Skill Edition by Steve Little. CC-BY-NC-SA-4.0.*
+*GRA v10.0.0-beta.1 Skill Edition by Steve Little. CC-BY-NC-SA-4.0.*

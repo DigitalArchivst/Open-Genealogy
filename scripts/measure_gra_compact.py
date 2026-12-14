@@ -14,8 +14,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SKILL = REPO / "skills" / "gra" / "SKILL.md"
-CHAT = REPO / "research" / "research-assistant-v9.2.0-chat.md"
+CHAT = REPO / "research" / "research-assistant-v10.0.0-beta.1-chat.md"
 CHAT_CHAR_LIMIT = 8000
+# v10 adds the auto-research and self-verification procedures to the agent
+# body, so its soft ceiling moves from 11,264 (11 KB) to 15,360 (15 KB).
+AGENT_SOFT_CEILING = 15360
 
 BODY_RE = re.compile(r"<!-- v9:body:start -->(.*?)<!-- v9:body:end -->", re.DOTALL)
 MARKER_RE = re.compile(r"[ \t]*<!-- v9:[^>]*-->\n?")
@@ -57,8 +60,10 @@ def main() -> int:
         report("agent body (with v9 markers)", body)
         report("agent body (markers stripped)", MARKER_RE.sub("", body))
         agent_total = len(MARKER_RE.sub("", body))
-        ceiling = "inside" if agent_total <= 11264 else "OVER"
-        print(f"  -> agent soft ceiling (~10-11 KB): {ceiling}")
+        ceiling = "inside" if agent_total <= AGENT_SOFT_CEILING else "OVER"
+        print(
+            f"  -> agent soft ceiling ({AGENT_SOFT_CEILING:,} chars): {ceiling}"
+        )
     else:
         print("agent body: v9 body markers NOT FOUND")
         return 1

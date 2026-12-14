@@ -56,7 +56,7 @@ documented native support from expected compatibility.
 
 1. [Download the Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip). Your browser saves `gra-skill-v9.2.1.zip`.
 2. Use the row for your app. For the two folder-based options, extract the ZIP in your file manager and copy the whole `gra` folder. Its `SKILL.md` file identifies the runtime as v9.2.0.
-3. Open a new session in the project and ask it to use the Genealogical Research Assistant on the fictional example below. The [packager release notes](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1) give the archive checksum.
+3. Open a new session in the project and ask it to use the Genealogical Research Assistant on the public records below. The [packager release notes](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1) give the archive checksum.
 
 | App | Where the skill goes |
 | --- | --- |
@@ -68,13 +68,18 @@ Do not assume that an Agent Skills-compatible ZIP has a universal installer.
 The package was release-validated, but interactive installation was not
 rechecked for every named client.
 
-## Try it with a fictional record
+## Try it with two public records
 
-Start a new conversation with your chosen edition and enter this example.
+Start with John Adams Morgan, who died in 2025. Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
 
-> This fictional 1900 town directory lists “Ada Reed, teacher, 14 Elm Street.” What does this entry support, what remains uncertain, and which record would you check next?
+> Use only these two summaries. Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
+>
+> 1. New York State birth index, 1930, under Morgan — John A., Oyster Bay, September 17. The index omits parents.
+> 2. Aquitania passenger list, New York, October 27, 1931, list 2, lines 23–28 — one-year-old John A. Morgan, born September 16, 1930 in New York City, shares an address with Henry S. and Catherine A. Morgan. The list gives no relationships.
 
-Look for an answer that attributes the occupation and address to the directory, leaves family relationships open, and suggests a specific record to check. You can try this without uploading a family record.
+**Check your answer.** Traveling together suggests a connection. It does not tell us who John's mother was. Even the birth dates and places disagree. The full birth registration could name the parents. Keep both versions of the birth details in your notes.
+
+[Follow the six family links and see where the evidence runs out](research/adams-family-case.md). The optional [beta exercise](skills/gra/README.md#first-case-with-public-records) adds a local search and quotation check.
 
 ## Starter Workspace
 

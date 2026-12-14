@@ -1,5 +1,24 @@
 # Changelog
 
+## v10.0.0-beta.1 · Auto-research and self-verification
+
+The beta can follow a clue into a second record, record what it
+found, and leave a checkpoint for another session. Set a question, the sources
+it may use and a stopping point. In a text-only chat, paste the records you
+want searched. The assistant identifies missing material when it reaches the
+limits of its access.
+
+For local text and Markdown records, the Agent Edition includes a tool that
+follows file references from a starting record, counts each attempted lookup
+and returns matching lines with their locations. A second mode reopens cited
+records to check quotations and optional SHA-256 fingerprints. A matching
+quotation still needs an assessment of the person, the claim, independent
+sources and conflicting evidence. Conclusions remain drafts for the family
+historian to review.
+
+The recommended stable downloads are the v9.2.1 Agent ZIP and v9.2.0 Chat
+Edition. [Getting Started](GETTING-STARTED.md)
+
 ## Agent packager v9.2.1 — 2026-11-26
 
 The [Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) contains the same six runtime files as v9.2.0. Repeated builds with the same input bytes and toolchain produce the same archive. The Chat Edition stays at v9.2.0. [Release notes and SHA-256](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1)

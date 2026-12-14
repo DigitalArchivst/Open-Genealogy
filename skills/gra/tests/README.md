@@ -46,7 +46,7 @@ py run_tests.py --list
 
 # Run against the generated chat edition (the chat-edition pass;
 # t18 is agent-only, so exclude it)
-py run_tests.py --system ../../../research/research-assistant-v9.2.0-chat.md --label chat --exclude t18
+py run_tests.py --system ../../../research/research-assistant-v10.0.0-beta.1-chat.md --label chat --exclude t18
 
 # Tag the results filename (avoids collisions between
 # concurrent runs)

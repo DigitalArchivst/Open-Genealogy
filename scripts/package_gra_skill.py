@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Build the installable GRA Agent Skill ZIP.
 
-The runtime ZIP intentionally includes only files an agent should load or
-inspect during normal use. Developer tests and examples remain in the repo.
+The runtime ZIP intentionally includes only allowlisted files an agent should
+load or inspect during normal use. Developer tests and examples remain in the
+repository.
+
+Schema selection is version-bound:
+- v9.x packages include the six core runtime files.
+- v10+ packages (including exact release candidates such as ``10.0.0-rc.1``)
+  include the seventh allowlisted member ``scripts/verify_evidence.py``.
 """
 
 from __future__ import annotations
@@ -15,12 +21,17 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from validate_gra_skill_zip import validate
+from validate_gra_skill_zip import (
+    VERSION_TOKEN_PATTERN,
+    is_valid_version_token,
+    major_version,
+    validate,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = REPO_ROOT / "skills" / "gra"
-RUNTIME_FILES = [
+V9_RUNTIME_FILES = [
     "SKILL.md",
     "README.md",
     "LICENSE",
@@ -28,9 +39,15 @@ RUNTIME_FILES = [
     "references/research-assistant-full.md",
     "references/companion-reference.md",
 ]
-TEXT_RUNTIME_FILES = frozenset(RUNTIME_FILES)
+# Preserve the legacy constant name for v9 consumers and existing tests.
+RUNTIME_FILES = list(V9_RUNTIME_FILES)
+V10_RUNTIME_FILES = [
+    *V9_RUNTIME_FILES,
+    "scripts/verify_evidence.py",
+]
+TEXT_RUNTIME_FILES = frozenset(V10_RUNTIME_FILES)
 
-# Canonical ZIP metadata for byte-reproducible future release artifacts.
+# Canonical ZIP metadata for byte-reproducible release artifacts.
 # The immutable v9.2.0 tag retains the packager used for the published v9.2.0
 # assets; changes on main apply to packages built after that release.
 ZIP_DATE_TIME = (1980, 1, 1, 0, 0, 0)
@@ -38,6 +55,20 @@ ZIP_CREATE_SYSTEM = 3  # Unix, independent of the build host.
 ZIP_FILE_MODE = stat.S_IFREG | 0o644
 ZIP_COMPRESSION = zipfile.ZIP_DEFLATED
 ZIP_COMPRESSLEVEL = 9
+
+SKILL_METADATA_VERSION_RE = re.compile(
+    r'^\s*version:\s*"?(?P<display>[^"\n]+)"?', re.M
+)
+SKILL_VERSION_TOKEN_RE = re.compile(
+    rf"^v?(?P<version>{VERSION_TOKEN_PATTERN})(?:\s|$)"
+)
+
+
+def runtime_files_for_version(version: str) -> list[str]:
+    """Return the exact allowlisted runtime file list for *version*."""
+    if major_version(version) >= 10:
+        return list(V10_RUNTIME_FILES)
+    return list(V9_RUNTIME_FILES)
 
 
 def canonical_runtime_bytes(relative_path: str) -> bytes:
@@ -66,30 +97,30 @@ def canonical_zip_info(archive_name: str) -> zipfile.ZipInfo:
 
 
 def read_default_version() -> str:
-    """Extract the machine version token (X.Y.Z) from metadata.version.
+    """Extract the machine version token (X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N) from SKILL.md.
 
     Since v9, metadata.version carries the display form (e.g.
-    "v9.2.0 Skill Edition"); the ZIP name uses the machine token per the
-    PRD's version discipline. Pre-v9 forms ("8.5.3c") are still handled.
+    "v9.2.0 Skill Edition" or "v10.0.0-rc.1 Skill Edition"); the ZIP name uses
+    the exact machine token without leading ``v``.
     """
     text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    match = re.search(r'^\s*version:\s*"?(?P<version>[^"\n]+)"?', text, re.M)
+    match = SKILL_METADATA_VERSION_RE.search(text)
     if not match:
         raise SystemExit("Could not find metadata.version in skills/gra/SKILL.md")
 
-    display = match.group("version").strip()
-    token = re.search(r"v?(\d+(?:\.\d+)*)", display)
+    display = match.group("display").strip()
+    token = SKILL_VERSION_TOKEN_RE.match(display)
     if not token:
         raise SystemExit(f"Could not parse a version token from: {display}")
-    return token.group(1)
+    return token.group("version")
 
 
 def require_matching_version(version: str) -> str:
     """Require an explicit package version to match SKILL.md metadata."""
     metadata_version = read_default_version()
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not is_valid_version_token(version):
         raise SystemExit(
-            f"Invalid --version {version!r}; expected X.Y.Z "
+            f"Invalid --version {version!r}; expected X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N "
             f"matching {metadata_version}"
         )
     if version != metadata_version:
@@ -109,8 +140,9 @@ def build_zip(version: str, output: Path) -> Path:
             f"Package filename {output.name!r} must be {expected_name!r}"
         )
 
+    runtime_files = runtime_files_for_version(version)
     missing = [
-        rel for rel in RUNTIME_FILES
+        rel for rel in runtime_files
         if not (SKILL_ROOT / rel).is_file()
     ]
     if missing:
@@ -118,7 +150,7 @@ def build_zip(version: str, output: Path) -> Path:
 
     with tempfile.TemporaryDirectory(prefix="gra-skill-") as tmp_name:
         stage_root = Path(tmp_name) / "gra"
-        for rel in RUNTIME_FILES:
+        for rel in runtime_files:
             dest = stage_root / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(canonical_runtime_bytes(rel))
@@ -134,7 +166,7 @@ def build_zip(version: str, output: Path) -> Path:
 
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w") as zf:
-            for rel in sorted(RUNTIME_FILES):
+            for rel in sorted(runtime_files):
                 archive_name = (Path("gra") / rel).as_posix()
                 zf.writestr(
                     canonical_zip_info(archive_name),
@@ -161,7 +193,10 @@ def main() -> None:
     parser.add_argument(
         "--version",
         default=None,
-        help="Release version without leading v. Defaults to SKILL metadata.",
+        help=(
+            "Release version without leading v (X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N). "
+            "Defaults to SKILL metadata."
+        ),
     )
     parser.add_argument(
         "--output",
@@ -177,12 +212,13 @@ def main() -> None:
         REPO_ROOT / "dist" / f"gra-skill-v{version}.zip"
     )
     zip_path = build_zip(version, output)
+    included = runtime_files_for_version(version)
 
     print(f"Built {zip_path}")
     print(f"Size: {zip_path.stat().st_size} bytes")
     print(f"SHA256: {sha256(zip_path)}")
     print("Included:")
-    for rel in RUNTIME_FILES:
+    for rel in included:
         print(f"  gra/{rel}")
 
 

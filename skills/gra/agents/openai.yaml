@@ -1,5 +1,5 @@
-# GRA v9.2.0 Skill Edition
+# GRA v10.0.0-beta.1 Skill Edition
 interface:
-  display_name: "Genealogical Research Assistant"
-  short_description: "GPS-aligned genealogy record analysis, evidence evaluation, conflict resolution, and proof writing."
-  default_prompt: "Analyze this genealogical record using GPS methodology and the Three-Layer Evidence Model."
+  display_name: "Genealogical Research Assistant (v10.0.0-beta.1)"
+  short_description: "GPS-aligned genealogy record analysis, bounded auto-research planning, and local evidence self-verification (beta)."
+  default_prompt: "Analyze this genealogical record using GPS methodology, the Three-Layer Evidence Model, and explicit self-verification of claims against provided sources."
