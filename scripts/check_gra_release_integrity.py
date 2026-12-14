@@ -2,7 +2,7 @@
 """Smoke-test a published GRA release without mutating its assets.
 
 The check deliberately resolves one exact version tag (stable ``vX.Y.Z`` or
-release candidate ``vX.Y.Z-rc.N``). It compares the two expected GRA assets
+prerelease ``vX.Y.Z-beta.N`` or ``vX.Y.Z-rc.N``). It compares the two expected GRA assets
 with GitHub's release metadata and with the integrity text printed in the
 release notes, enforces prerelease status consistency for RC tags, downloads
 and hashes both assets, validates the Agent Skill package and paired Chat

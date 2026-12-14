@@ -113,15 +113,16 @@ def check_entry(entry, root, ledger, cache, attempts, limit):
         raise ValueError("invalid line locator")
     start, end = int(match[1]), int(match[2] or match[1])
     name = entry["source"]
-    if name not in cache:
-        if limit is not None and len(attempts) >= limit:
+    key = Path(PureWindowsPath(name).as_posix())
+    if key not in cache:
+        if len(attempts) >= limit:
             return None
         attempts.append(name)
         source = case_file(root, name)
         if source.suffix.lower() not in {".md", ".txt"} or source.samefile(ledger):
             raise ValueError("source must be a separate Markdown or text record")
-        cache[name] = read_source(source)
-    digest, lines = cache[name]
+        cache[key] = read_source(source)
+    digest, lines = cache[key]
     if "source_sha256" in entry:
         expected = entry["source_sha256"]
         if not isinstance(expected, str) or not re.fullmatch("[0-9a-fA-F]{64}", expected):
@@ -135,7 +136,7 @@ def check_entry(entry, root, ledger, cache, attempts, limit):
     return digest
 
 
-def verify(case, ledger_name, limit=None):
+def verify(case, ledger_name, limit):
     root = Path(case).resolve(strict=True)
     ledger = case_file(root, ledger_name)
     document = json.loads(ledger.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
@@ -194,8 +195,8 @@ def main():
             parser.error("expected a readable case directory, a positive --limit and nonempty --term")
         print(json.dumps(report))
         return 0 if any(a["status"] == "opened" for a in report["attempts"]) else 1
-    if args.term or (args.limit is not None and args.limit < 1):
-        parser.error("ledger checks allow only a positive --limit")
+    if args.term or args.limit is None or args.limit < 1:
+        parser.error("ledger checks require a positive --limit and no --term")
     try:
         results, attempts = verify(args.case, args.ledger, args.limit)
     except (OSError, ValueError, RuntimeError):

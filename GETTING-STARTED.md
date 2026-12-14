@@ -70,7 +70,7 @@ rechecked for every named client.
 
 ## Try it with two public records
 
-Start with John Adams Morgan, who died in 2025. Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
+Start with John Adams Morgan (1930–2025, family memorial in Ever Loved, “John Adams Morgan,” used here only for the death date). Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
 
 > Use only these two summaries. Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
 >

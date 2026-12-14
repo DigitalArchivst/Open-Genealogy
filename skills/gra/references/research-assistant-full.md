@@ -1654,10 +1654,10 @@ Self-verification is a second pass over the assistant's own work, made from the 
 
 ### The Optional Local Verifier (Agent Edition)
 
-`scripts/verify_evidence.py` ships inside the skill folder. Besides the bounded search above, it checks that each ledger entry's quote is the exact text at its line-range locator. For that check it takes the case folder and the ledger's path relative to that folder:
+`scripts/verify_evidence.py` ships inside the skill folder. Besides the bounded search above, it checks that each ledger entry's quote is the exact text at its line-range locator. For that check it requires the case folder, a case-relative ledger path and a positive attempt limit:
 
 ```text
-python scripts/verify_evidence.py <case-folder> <ledger.json>
+python scripts/verify_evidence.py <case-folder> <ledger.json> --limit N
 ```
 
 The ledger is a JSON object with a `question` and a list of `entries`. Each entry has four fields:

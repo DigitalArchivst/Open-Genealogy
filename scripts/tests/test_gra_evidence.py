@@ -27,9 +27,16 @@ class EvidenceTests(unittest.TestCase):
 
     def run_checker(self, *entries, **options):
         self.ledger.write_text(json.dumps({"question": "Which entry?", "entries": entries}), encoding="utf-8")
-        run = subprocess.run([sys.executable, str(VERIFIER), str(self.case), options.get("ledger", "ledger.json")],
+        run = subprocess.run([sys.executable, str(VERIFIER), str(self.case),
+                              options.get("ledger", "ledger.json"), "--limit", str(len(entries) or 1)],
                              capture_output=True, text=True, check=False)
         return run.returncode, json.loads(run.stdout)
+
+    def test_verification_requires_positive_limit_even_for_valid_ledger(self):
+        self.ledger.write_text(json.dumps({"question": "Who?", "entries": [self.entry]}))
+        for args in ([], ["--limit", "0"], ["--limit", "-1"]):
+            with self.subTest(args=args):
+                self.assertEqual(2, self.run_search("ledger.json", *args)[0])
 
     def test_failed_open_spends_verification_budget(self):
         missing = dict(self.entry, source="missing.txt")
@@ -74,7 +81,7 @@ class EvidenceTests(unittest.TestCase):
     def test_rejects_ambiguous_ledger_even_when_last_value_would_pass(self):
         text = json.dumps({"question": "Who paid?", "entries": [self.entry]})
         self.ledger.write_text(text.replace('"entries":', '"entries": [], "entries":'), encoding="utf-8")
-        run = subprocess.run([sys.executable, str(VERIFIER), str(self.case), self.ledger.name],
+        run = subprocess.run([sys.executable, str(VERIFIER), str(self.case), self.ledger.name, "--limit", "1"],
                              check=False, capture_output=True, text=True)
         self.assertEqual(2, run.returncode)
         self.assertIn("error", json.loads(run.stdout))

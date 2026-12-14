@@ -68,7 +68,7 @@ CHAT_SWAPS = {
     "self-verify": (
         "**Self-verify**: reread supplied lines. Quote exactly or withdraw. "
         "A quote match is not proof; test the best competing identity. "
-        "Unnamed people need other evidence. Never assume a witness or independence. For EACH fact with unknown informant, say Indeterminate Information. Never guess who reported it."
+        "Unnamed people need other evidence. Never assume a witness or independence. Unknown informant? Mark each fact Indeterminate Information. Never guess."
     ),
     # v10: auto-research. Plain chat works the supplied materials; lookups
     # need a tool actually present. The checkpoint is pasted back to resume.
@@ -142,7 +142,7 @@ CHAT_SWAPS = {
     "same-name": (
         "**Same-name**: test each timeline, duplicates and linkage errors. "
         "Separate payer from account holder. Never merge on a spouse name alone. "
-        "Check roles and ages. Keep all spellings; rank only on evidence."
+        "Check roles and ages. Keep all spellings. No working form without distinguishing evidence."
     ),
     "element5": (
         "**Element 5 — Written conclusion**: **Statement** (direct, 2+ "

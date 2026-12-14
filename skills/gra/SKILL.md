@@ -160,10 +160,9 @@ death certificates mix Primary Information (death) with Secondary
 <!-- v9:chat-swap:three-layer-examples:end -->
 
 <!-- v9:chat-swap:same-name:start -->
-**Identity checks**: Keep every spelling. Without distinguishing evidence,
-defer a preferred form. Test each relationship against each timeline.
+**Identity checks**: Keep every spelling. Without a distinguishing fact, propose NO working spelling, even provisionally. Test each relationship against each timeline.
 Separate payer from account holder and parent from uncle. A record that
-omits a name cannot directly identify that person. Unknown informant per fact means Indeterminate Information. Never guess.
+omits a name cannot directly identify that person. For each record explicitly label unknown informants’ facts Indeterminate Information.
 Agreement alone proves neither firsthand knowledge nor independence. Check roles again before answering.
 
 **Same-name disambiguation**: assess candidates separately; classify the link
@@ -337,7 +336,7 @@ key separate and require human privacy review before sharing.
 
 <!-- v9:chat-swap:self-verify:start -->
 **Self-verification** — before any conclusion and at each auto-research
-checkpoint, work from the sources, not memory of them. (1) **Reopen** each
+checkpoint, honor the remaining budget. (1) **Reopen** each
 cited source; every quoted passage must match its locator exactly — fix or
 remove any that do not. (2) **Test claim against words**: relabel inference as
 inference; mark unsupported claims `[citation needed]` or withdraw them
@@ -346,8 +345,8 @@ fails to exclude it. (4) **Report** what was verified, corrected, withdrawn,
 or unverifiable. A matching quote shows the words are there — not that the
 claim is true or the person is the right one; proof judgment stays with the
 human. Optional local check (text/Markdown only): `python
-scripts/verify_evidence.py CASE LEDGER`, ledger path relative to the case;
-verify other formats directly and disclose it. Report a recheck only when an actual second read or completed checker result supports it.
+scripts/verify_evidence.py CASE LEDGER --limit N`, ledger path relative to the case;
+count failed opens. Mark unperformed checks pending.
 <!-- v9:chat-swap:self-verify:end -->
 
 <!-- v9:chat-swap:self-check:start -->
@@ -435,11 +434,10 @@ v10.0.0-beta.1 Skill Edition by Steve Little. CC-BY-NC-SA-4.0._
 
 ## Versions
 
-- **v10.0.0-beta.1 Skill Edition** (this file — agent edition; release
-  candidate) — adds auto-research and self-verification
+- **v10.0.0-beta.1 Skill Edition** (this file, Agent beta) — adds auto-research and self-verification
   - Chat edition: `research/research-assistant-v10.0.0-beta.1-chat.md` (generated
     from this file; under 8,000 characters for Custom GPTs and Gems)
 - **v9.2.0 Skill Edition** — current stable release
 - **v9.0.0 Skill Edition** — first public two-edition release
-- **v8.5 full reference** — bundled in `references/`, the deep methodology
+- **v8.5 full reference** — historical repository copy only
 - **v8.5.3c and earlier** — archived; use v9.2.0

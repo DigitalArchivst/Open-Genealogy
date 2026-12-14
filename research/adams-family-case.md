@@ -2,9 +2,9 @@
 
 <!-- markdownlint-disable MD013 -->
 
-An Olympic sailor and the second US president share two names. What connects them? Start with John Adams Morgan, who died in 2025, and test one generation at a time. A missing link anywhere leaves the full descent open.
+An Olympic sailor and the second US president share two names. What connects them? Start with John Adams Morgan (1930–2025) and test one generation at a time. A missing link anywhere leaves the full descent open.
 
-[Try the first question yourself](../GETTING-STARTED.md#try-it-with-two-public-records) before reading further. The summaries below are teaching notes. Record titles, dates and page references let you check them against the records. This is a limited investigation.
+[Try the first question yourself](../GETTING-STARTED.md#try-it-with-two-public-records) before reading further. The summaries below are teaching notes. Record titles, dates and page references let you check them against the records. This is a limited investigation. The Ever Loved family memorial for John Adams Morgan supplies the death date only.
 
 ## Six questions, working backward
 

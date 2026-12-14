@@ -50,7 +50,7 @@ Chat Edition.
 
 ### Option 1: Install the Agent Skill (ZIP or Folder)
 
-1. Download the Agent Skill ZIP for the version you intend to use (`gra-skill-v9.2.1.zip` for stable research, or `gra-skill-v10.0.0-beta.1.zip` when evaluating the prebeta).
+1. Download the Agent Skill ZIP for the version you intend to use (`gra-skill-v9.2.1.zip` for stable research, or `gra-skill-v10.0.0-beta.1.zip` when evaluating the beta).
 2. Install it using the row for your app:
 
 | App | Beginner install steps |
@@ -101,14 +101,14 @@ access and no writes to your source files):
    every attempt, exact matching line locators (`L#`) and quotes, each opened
    file's `source_sha256` fingerprint, and the remaining `unvisited` leads.
 2. **Evidence-ledger quote verification (`LEDGER`):**
-   `python scripts/verify_evidence.py CASE LEDGER`
+   `python scripts/verify_evidence.py CASE LEDGER --limit N`
    Reads a case-relative JSON ledger (`question` plus `entries` containing
    `claim`, `source`, `locator` such as `L2` or `L2-L4`, `quote`, and optional
    `source_sha256`), reopens each separate local `.txt` or `.md` record, and
    verifies that the cited lines match verbatim (and match `source_sha256` when
    supplied).
 
-For a strict file-access limit, run the local lookup yourself, review its
+Both commands require a positive limit. You supervise the total across commands. For a strict file-access limit, run the local lookup yourself, review its
 report for private details, then paste just the report into a chat that has
 no access to the case folder. Ask which claims the quoted lines support and
 which lead remains. A client with direct folder access can open more records
@@ -116,7 +116,7 @@ outside the command.
 
 ### First case with public records
 
-Start with John Adams Morgan, who died in 2025. Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
+Start with John Adams Morgan (1930–2025, family memorial in Ever Loved, “John Adams Morgan,” used here only for the death date). Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
 
 > Use only these two summaries. Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
 >
