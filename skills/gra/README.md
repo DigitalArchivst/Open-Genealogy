@@ -76,7 +76,7 @@ The v10 Agent Skill ZIP uses an explicit seven-file allowlist (extending the
 six-file v9 allowlist with one standard-library Python helper):
 
 1. `gra/SKILL.md` — Compact Agent Edition instructions
-2. `gra/README.md` — This guide and edition boundary documentation
+2. `gra/README.md` — Guide included at release. See the [current web guide](https://github.com/DigitalArchivst/Open-Genealogy/blob/main/skills/gra/README.md) for updated links and setup instructions.
 3. `gra/LICENSE` — CC BY-NC-SA 4.0 license text
 4. `gra/agents/openai.yaml` — OpenAI Codex skill UI metadata
 5. `gra/references/research-assistant-full.md` — Full methodology reference

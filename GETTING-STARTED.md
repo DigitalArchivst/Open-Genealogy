@@ -33,7 +33,9 @@ from this page.
 | Choose | When it fits | Start here |
 | --- | --- | --- |
 | **GRA Agent ZIP v9.2.1** | Your app supports installing a skill from a ZIP or local folder | [Download the v9.2.1 Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) |
-| **GRA v9.2.0 Chat Edition** | You want a self-contained prompt for ordinary chat, a Custom GPT, a Gem, or a project | [Direct v9.2.0 chat download](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) |
+| **GRA v9.2.0 Chat Edition** | You want a self-contained prompt for ordinary chat, a Custom GPT, a Gem, or a project | [Read in your browser](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download the text](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) |
+
+**Why does GitHub say Latest v9.2.0?** That is the stable version of the research instructions. The newer v9.2.1 ZIP packages the same six Agent files in a repeatable way. If you already use v9.2.0, your research instructions are up to date. [Check your download](#check-your-download) if you want to verify the file.
 
 The Agent Skill and Chat Edition share one GPS-aligned methodology. The Agent
 Skill adds client-dependent file and reference features. The Chat Edition is the
@@ -45,12 +47,12 @@ documented native support from expected compatibility.
 
 ### Chat Edition
 
-1. Open the [v9.2.0 Chat Edition](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md).
-2. Copy the complete prompt into the instruction or system-prompt field your
-   chat platform provides, or paste it at the beginning of a new conversation.
-3. Provide only the research question, transcription, or record material you
-   are comfortable processing in that platform.
-4. Ask for a source-bounded analysis and verify the response against the record.
+1. [Read Chat v9.2.0 in your browser](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download the text file](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md).
+2. Copy all the instructions and paste them into a new chat. On a phone, use Back to return to this page after copying.
+3. [Go to the two public records](#try-it-with-two-public-records). Paste the question and both summaries into that same chat.
+4. Compare the answer with the records. Did the app preserve both birth dates and explain the disagreement?
+
+This exercise uses only the two summaries. Later, if you want to search online, check whether your app has web access. Ask it to list the records it actually opened separately from the text you supplied and the leads it suggests. Open each cited record yourself.
 
 ### Agent Skill
 
@@ -135,6 +137,19 @@ the starter workspace.
 Open-Genealogy tools are GPS-aligned or designed to follow genealogical method.
 They do not enforce, guarantee, or certify the Genealogical Proof Standard. The
 genealogist, not the AI, owns the conclusion.
+
+## Check your download
+
+A SHA-256 checksum is a fingerprint for a file. Calculate it on your device before opening the download and compare all 64 characters with the line for your filename. If they differ, stop and download the file again from the [stable downloads](#start-with-gra-v920).
+
+- `research-assistant-v9.2.0-chat.md`
+  `dea089b3fa50b0c14986ed7e5cb8cfbccad2d7124b7542e09763f35b9632ae03`
+- `gra-skill-v9.2.1.zip`
+  `b1f8136208e895f9dd50eb3e1d841838e90e29aec09d748020ef294372e1d488`
+- Earlier `gra-skill-v9.2.0.zip`
+  `23e7407b102c05d5b8c6772d9310659b230c8e34e69e81126ef031d0f6a58df5`
+
+The two ZIPs have different fingerprints because the order and timestamps of the files and other archive details changed. The six files inside are identical.
 
 ## More Help
 

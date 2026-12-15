@@ -21,11 +21,11 @@ and conclusions yourself.
 
 **Not sure which edition to choose? Start with Chat v9.2.0.** [Open the Chat instructions](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download them as text](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md). Copy all the instructions and paste them into a new conversation.
 
-**Does your app support Agent Skills?** [Download the Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) and [follow the installation steps](GETTING-STARTED.md#agent-skill). Seeing v9.2.0 inside the ZIP is expected. Only the packaging changed. [Check the file](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1).
+**Does your app support Agent Skills?** [Download the Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) and [follow the installation steps](GETTING-STARTED.md#agent-skill). Seeing v9.2.0 inside the ZIP is expected. GitHub marks v9.2.0 as Latest because v9.2.1 changed only the packaging. [Compare checksums by filename](GETTING-STARTED.md#check-your-download) or [check the release notes](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1).
 
 **Try it with two public records.** Once you have set up Chat or Agent, [compare a birth index and a passenger list](GETTING-STARTED.md#try-it-with-two-public-records). Do both entries refer to the same child? What can they tell you about his mother?
 
-**Optional beta for testing.** Keep v9 for everyday research. Use only public records of deceased people with [v10.0.0-beta.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.0.0-beta.1). Beta Chat works with text you provide. Leave browsing and other tools off. The [supervised local search](skills/gra/README.md#first-case-with-public-records) requires the beta Agent and Python 3.10 or newer.
+**Optional beta for testing.** Keep v9 for everyday research. Follow the [current beta guide](skills/gra/README.md) for updates since the ZIP was published. Use only public records of deceased people with [v10.0.0-beta.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.0.0-beta.1). Beta Chat works with text you provide. Leave browsing and other tools off. The [supervised local search](skills/gra/README.md#first-case-with-public-records) requires the beta Agent and Python 3.10 or newer.
 
 GRA v8.5, v8, and v7 remain available under the documented
 [compatibility and history route](research/README.md#compatibility-and-history).
