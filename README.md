@@ -17,13 +17,15 @@ living-person details or any record that is too sensitive for the service you
 choose. Treat every AI response as draft analysis; verify records, citations,
 and conclusions yourself.
 
-**[Download the GRA Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip)** if your app supports Agent Skills. The package contains the v9.2.0 research instructions. Seeing v9.2.0 inside the ZIP is expected. [Installation steps](GETTING-STARTED.md#agent-skill) · [Release notes and checksum](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1)
-
 ### Start With GRA v9.2.0
 
-**Using a regular chat window?** [Read and copy the Chat Edition](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download the text file](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md). Paste the instructions into a new conversation. The [Agent download above](#get-started-with-the-genealogical-research-assistant) uses the same research methodology. [Try your first research question](GETTING-STARTED.md#try-it-with-two-public-records)
+**Not sure which edition to choose? Start with Chat v9.2.0.** [Open the Chat instructions](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download them as text](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md). Copy all the instructions and paste them into a new conversation.
 
-**Optional v10.0.0-beta.1 evaluation** · [Try a supervised search and check the quotations](skills/gra/README.md#first-case-with-public-records). Use public records of deceased people only. For everyday research, keep the stable downloads above.
+**Does your app support Agent Skills?** [Download the Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) and [follow the installation steps](GETTING-STARTED.md#agent-skill). Seeing v9.2.0 inside the ZIP is expected. Only the packaging changed. [Check the file](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1).
+
+**Try it with two public records.** Once you have set up Chat or Agent, [compare a birth index and a passenger list](GETTING-STARTED.md#try-it-with-two-public-records). Do both entries refer to the same child? What can they tell you about his mother?
+
+**Optional beta for testing.** Keep v9 for everyday research. Use only public records of deceased people with [v10.0.0-beta.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.0.0-beta.1). Beta Chat works with text you provide. Leave browsing and other tools off. The [supervised local search](skills/gra/README.md#first-case-with-public-records) requires the beta Agent and Python 3.10 or newer.
 
 GRA v8.5, v8, and v7 remain available under the documented
 [compatibility and history route](research/README.md#compatibility-and-history).
