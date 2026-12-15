@@ -143,7 +143,7 @@ material that may have separate rights.
 
 ## Help and feedback
 
-For an installation problem, [open an issue](https://github.com/DigitalArchivst/Open-Genealogy/issues/new/choose) with your app, edition, and the step that failed. Describe the problem without including private family details. For a security or data-exposure concern, use the [private reporting route](SECURITY.md).
+For an installation problem, [open an issue](https://github.com/DigitalArchivst/Open-Genealogy/issues/new/choose) with your app, edition, and the step that failed. Describe the problem without including private family details. For privacy or removal requests, [contact Steve privately](https://aigenealogyinsights.com/contact/) with the page link only. For software vulnerabilities, use the [private reporting route](SECURITY.md).
 
 ## Author
 

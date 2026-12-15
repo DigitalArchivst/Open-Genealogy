@@ -70,16 +70,18 @@ rechecked for every named client.
 
 ## Try it with two public records
 
+**Starting here?** [Set up Chat v9.2.0](#chat-edition) first. Paste the complete instructions into a new conversation, then copy the question and both summaries below. Use only the public text shown here. Keep private information out of chat.
+
 Start with John Adams Morgan (1930–2025, family memorial in Ever Loved, “John Adams Morgan,” used here only for the death date). Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
 
-> Use only these two summaries. Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
+> Use only these two summaries. Do they describe the same child? Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
 >
 > 1. New York State birth index, 1930, under Morgan — John A., Oyster Bay, September 17. The index omits parents.
 > 2. Aquitania passenger list, New York, October 27, 1931, list 2, lines 23–28 — one-year-old John A. Morgan, born September 16, 1930 in New York City, shares an address with Henry S. and Catherine A. Morgan. The list gives no relationships.
 
-**Check your answer.** Traveling together suggests a connection. It does not tell us who John's mother was. Even the birth dates and places disagree. The full birth registration could name the parents. Keep both versions of the birth details in your notes.
+**Check your answer.** Both entries say John A. Morgan. Neither spells out Adams. The dates and places of birth disagree, so the two entries alone leave his identity uncertain. Even if they describe the same child, a shared address and travel together do not establish who his mother was. The full birth registration could name the parents. Keep both versions of the birth details in your notes.
 
-[Follow the six family links and see where the evidence runs out](research/adams-family-case.md). The optional [beta exercise](skills/gra/README.md#first-case-with-public-records) adds a local search and quotation check.
+[Follow the six family links and see where the evidence runs out](research/adams-family-case.md). The optional [beta exercise](skills/gra/README.md#first-case-with-public-records) adds a local search and quotation check for the **beta Agent only**. It requires Python 3.10 or newer.
 
 ## Starter Workspace
 
@@ -106,7 +108,7 @@ teaching materials, and comparison:
 
 - [v8.5 compatibility files](research/README.md#v85-compatibility-files)
 - [v7 and earlier files](research/README.md#v7-and-earlier-files)
-- [GRA v8.5 legacy table](skills/gra/README.md#legacy-v85-continuity)
+- [Earlier GRA versions](skills/gra/README.md#legacy-continuity)
 
 If an earlier article directs you to v8.5, you may use that preserved artifact
 for context or continuity, but begin a new workflow with GRA v9. The

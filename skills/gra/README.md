@@ -27,8 +27,8 @@ GRA v10.0.0-beta.1 continues the paired two-edition design: its [Agent Edition](
 
 | Choose | Use it when | Beta artifact (`v10.0.0-beta.1`) | Stable artifact (production use) |
 | --- | --- | --- | --- |
-| **Agent Skill** | Your app supports Agent Skills ZIP upload or a local skills folder with bundled references and the local Python helper | `gra-skill-v10.0.0-beta.1.zip` (seven-file beta package) | [gra-skill-v9.2.1.zip](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) |
-| **Chat Edition (plain or tool-enabled chat)** | You use ChatGPT, Claude, Gemini, a Custom GPT, a Gem, or a browser/desktop chat project without an Agent Skills folder | `research-assistant-v10.0.0-beta.1-chat.md` (generated beta prompt) | [research-assistant-v9.2.0-chat.md](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) |
+| **Agent Skill** | Your app supports Agent Skills ZIP upload or a local skills folder with bundled references and the local Python helper | [gra-skill-v10.0.0-beta.1.zip](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.0.0-beta.1/gra-skill-v10.0.0-beta.1.zip) (seven-file beta package) | [gra-skill-v9.2.1.zip](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) |
+| **Chat Edition (plain or tool-enabled chat)** | You use ChatGPT, Claude, Gemini, a Custom GPT, a Gem, or a browser/desktop chat project without an Agent Skills folder | [research-assistant-v10.0.0-beta.1-chat.md](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.0.0-beta.1/research-assistant-v10.0.0-beta.1-chat.md) (generated beta prompt) | [research-assistant-v9.2.0-chat.md](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) |
 
 Both editions share the same GPS-aligned methodology and anti-fabrication
 rules, but available capabilities depend on your client:
@@ -60,7 +60,7 @@ Chat Edition.
 | **OpenAI Codex** | Extract the downloaded ZIP in your file manager and copy the whole `gra` folder into `.agents/skills/` inside your project (or `$HOME/.agents/skills/` for your user) so `gra/SKILL.md` sits at `.agents/skills/gra/SKILL.md`. Start or reload Codex. |
 | **Other Agent Skills clients** | Check your client's skill-folder documentation before assuming it accepts a ZIP upload directly. |
 
-After installing, start a new session with the Adams family records below. Keep private family material out of the exercise.
+After installing, start a new session. All editions can compare the Adams summaries below. Only the beta Agent includes the local search helper. Keep private family material out of the exercise.
 
 ### Option 2: Use the Plain Chat Edition (No Install Needed)
 
@@ -116,18 +116,22 @@ outside the command.
 
 ### First case with public records
 
+Use public material about deceased people only. [Choose an edition](#choose-an-edition) before starting. In beta Chat, leave browsing and other tools off. The local search commands below require the beta Agent and Python 3.10 or newer.
+
 Start with John Adams Morgan (1930–2025, family memorial in Ever Loved, “John Adams Morgan,” used here only for the death date). Can we work back to President John Adams? The first step is easy to get wrong. Read these two summaries of real records. Try the question in either edition, even if you cannot open the images.
 
-> Use only these two summaries. Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
+> Use only these two summaries. Do they describe the same child? Do they identify John Adams Morgan’s mother? Compare the birth details, explain what remains uncertain and suggest one record to check next.
 >
 > 1. New York State birth index, 1930, under Morgan — John A., Oyster Bay, September 17. The index omits parents.
 > 2. Aquitania passenger list, New York, October 27, 1931, list 2, lines 23–28 — one-year-old John A. Morgan, born September 16, 1930 in New York City, shares an address with Henry S. and Catherine A. Morgan. The list gives no relationships.
 
-**Check your answer.** Traveling together suggests a connection. It does not tell us who John's mother was. Even the birth dates and places disagree. The full birth registration could name the parents. Keep both versions of the birth details in your notes.
+**Check your answer.** Both entries say John A. Morgan. Neither spells out Adams. The dates and places of birth disagree, so the two entries alone leave his identity uncertain. Even if they describe the same child, a shared address and travel together do not establish who his mother was. The full birth registration could name the parents. Keep both versions of the birth details in your notes.
 
 ### Try it with three files
 
-For Chat, paste the question and summaries above. For Agent, save each block as UTF-8 text with the indicated filename under a new `adams-case` folder. These are teaching summaries. Matching them checks the local wording only. The index below is a reading list you create.
+If you use Chat or the stable Agent, paste the question and summaries above and stop here.
+
+**Beta Agent only.** Save each block as UTF-8 text with the indicated filename under a new `adams-case` folder. These are teaching summaries. Matching them checks the local wording only. The index below is a reading list you create.
 
 #### index.md
 
