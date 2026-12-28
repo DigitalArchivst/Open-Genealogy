@@ -16,3 +16,5 @@ skills/gra/LICENSE text eol=lf
 *.pdf binary
 *.mp3 binary
 *.zip binary
+skills/gracie-community/assets/workshop.html text eol=lf
+skills/gracie-community/LICENSE -text whitespace=cr-at-eol

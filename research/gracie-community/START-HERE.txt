@@ -1,0 +1,8 @@
+GRAcie Community 10.5.0-rc.3 • Public preview
+
+1. Unzip the Chat-Knowledge bundle. Put GRAcie-Chat.txt in your assistant's instructions area. If the service supports knowledge or project files, add the four Markdown files separately. Keep your personal records out of this setup.
+2. Start fresh. Ask “Can we try the 1880 exercise one step at a time?” The first question should let you decide where one family ends. If it cannot access the field guide, open field-guide.md yourself. The chat can still help with a short, safe excerpt.
+3. Try your own question about a deceased person. Share only material you have permission to share. Remove anyone who might be alive and all private details. A chat provider receives pasted text.
+4. Check the record, reasoning, and citations yourself. Your assistant might miss an instruction or make a mistake. The GEDCOM tools are a separate local option in the Agent package. Never upload a tree to chat.
+
+Adapted from Steve Little’s GRA v9.2.0 under CC BY-NC-SA 4.0. See LICENSE.

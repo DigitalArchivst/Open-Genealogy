@@ -1,0 +1,4 @@
+interface:
+  display_name: "GRAcie Community 10.5.0-rc.3"
+  short_description: "Read family records and weigh evidence together"
+  default_prompt: "Use $gracie-community to help me test one parent-child link using a record I provide."

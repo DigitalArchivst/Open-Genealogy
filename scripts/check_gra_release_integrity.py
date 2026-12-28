@@ -5,8 +5,7 @@ The check deliberately resolves one exact version tag (stable ``vX.Y.Z`` or
 prerelease ``vX.Y.Z-beta.N`` or ``vX.Y.Z-rc.N``). It compares the two expected GRA assets
 with GitHub's release metadata and with the integrity text printed in the
 release notes, enforces prerelease status consistency for RC tags, downloads
-and hashes both assets, validates the Agent Skill package and paired Chat
-edition heading, and rejects public documentation that routes readers through
+and hashes both assets, validates historical Agent and Chat formats or the pinned pair of Community ZIPs, and rejects public documentation that routes readers through
 the repository-wide ``/releases/latest`` alias.
 """
 
@@ -36,6 +35,17 @@ from validate_gra_skill_zip import (
     validate as validate_skill,
 )
 
+
+# Public preview downloads use two ZIPs. Pin complete reviewed bytes by exact tag
+# so later default-branch development cannot silently change a published release.
+COMMUNITY_ZIPS = {
+    "v10.5.0-rc.3": {
+        "GRAcie-10.5.0-rc.3-Agent.zip":
+            "b1689b08c9041d79310c168af5d885cd7c76bcc63d2773b59ee4df91162a6842",
+        "GRAcie-10.5.0-rc.3-Chat-Knowledge.zip":
+            "84a530de882fb69d01a13e975c6bc3a808919057fa3d3825039c41fcb1b3290f",
+    },
+}
 
 DEFAULT_REPOSITORY = "DigitalArchivst/Open-Genealogy"
 PUBLIC_TEXT_SUFFIXES = {".htm", ".html", ".markdown", ".md", ".txt"}
@@ -85,6 +95,9 @@ def version_from_tag(tag: str) -> str:
 def expected_asset_names(tag: str) -> tuple[str, str]:
     """Derive the required Agent and Chat asset names from the exact tag."""
     version = version_from_tag(tag)
+    if tag in COMMUNITY_ZIPS:
+        agent, chat = COMMUNITY_ZIPS[tag]
+        return agent, chat
     return (
         f"gra-skill-v{version}.zip",
         f"research-assistant-v{version}-chat.md",
@@ -441,6 +454,18 @@ def verify_paired_release_assets(
         if name not in downloaded:
             raise ReleaseIntegrityError(f"Downloaded asset is missing: {name}")
         assert_download_matches(downloaded[name], metadata[name])
+
+    if tag in COMMUNITY_ZIPS:
+        # The builder tests bind these digests to reviewed files and shared guides.
+        # Never extract a downloaded Community archive to verify its content.
+        assets = release["assets"]
+        if (len(assets) != len(asset_names)
+                or any(not isinstance(asset, dict) for asset in assets)):
+            raise ReleaseIntegrityError("Expected exactly the two Community ZIPs")
+        for name, pinned in COMMUNITY_ZIPS[tag].items():
+            if metadata[name].sha256 != pinned:
+                raise ReleaseIntegrityError(f"Unreviewed Community ZIP: {name}")
+        return metadata
 
     validate_agent_zip(downloaded[agent_name], version, stage_root)
     validate_chat_artifact(downloaded[chat_name], version)
