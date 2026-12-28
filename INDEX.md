@@ -6,7 +6,7 @@ Complete catalog of prompts, scripts, and tools.
 
 ## Documentation
 
-- [GETTING-STARTED.md](GETTING-STARTED.md): Current v9-first setup, privacy
+- [GETTING-STARTED.md](GETTING-STARTED.md): Community preview and stable v9 setup, privacy
   boundary, starter-workspace acquisition, and bounded legacy routes
 - [GETTING-STARTED-v8-legacy.md](GETTING-STARTED-v8-legacy.md): Frozen
   historical GRA v8 walkthrough for older articles and links; not current setup
@@ -26,13 +26,17 @@ Complete catalog of prompts, scripts, and tools.
 
 ## Research & GPS Methodology
 
+- [GRAcie Community v10.5.0-rc.3](GETTING-STARTED.md#try-gracie-community) · Free public preview
+  - [Offline workshop](GETTING-STARTED.md#offline-workshop) for comparing records and keeping a research log
+  - [Chat and Knowledge ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Chat-Knowledge.zip) with four guides · [Setup](GETTING-STARTED.md#community-chat)
+- [Earlier v10 beta](skills/gra/README.md#earlier-beta) · Archived local search experiment
 - [research-assistant-v9.0.0-chat.md](research/research-assistant-v9.0.0-chat.md)
   - Description: Preserved GRA v9.0.0 Chat Edition
   - Status: previous release
 - [research-assistant-v9.2.0-chat.md](research/research-assistant-v9.2.0-chat.md)
-  - Description: Current generated Chat Edition for Custom GPTs, Gems,
+  - Description: Stable generated Chat Edition for Custom GPTs, Gems,
     projects, and copy-paste use
-  - Status: **current release**
+  - Status: **stable release**
 - [research-assistant-v8.5-compact.md](research/research-assistant-v8.5-compact.md)
   - Description: Preserved GRA v8.5 compact prompt (~1,000 words)
   - Status: legacy
@@ -197,13 +201,14 @@ Complete AI personas for ongoing genealogical work.
 
 ## Skills (Agent Skills)
 
+- [GRAcie Community v10.5.0-rc.3 Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Agent.zip) · [Preview installation guide](GETTING-STARTED.md#community-agent) · [Source](skills/gracie-community/README.md)
 Agent Skills combine instructions with supporting files. Client support and
 installation paths vary; consult each skill's platform matrix.
 
 - [Download the GRA v9.2.1 Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) · [Installation guide](GETTING-STARTED.md#agent-skill)
-  - Description: Current GPS-aligned genealogical research assistant Agent
+  - Description: Stable GPS-aligned genealogical research assistant Agent
     Edition; the matching Chat Edition is the v9.2.0 release above
-  - Status: **current release**
+  - Status: **stable release**
 - [GRA v9.0.0 release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.0.0)
   - Description: Preserved previous Agent Skill and Chat Edition release
   - Status: previous release

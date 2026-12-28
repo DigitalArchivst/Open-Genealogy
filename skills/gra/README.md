@@ -1,22 +1,26 @@
 <!-- markdownlint-disable MD013 -->
 
-# Genealogical Research Assistant v10.0.0-beta.1 Agent Skill
+# Genealogical Research Assistant
 
-GRA v10.0.0-beta.1 is a GPS-aligned research assistant for source-bounded
-genealogical analysis, structured research planning, and local evidence
-self-verification. It is instructed never to invent records, searches,
-citations, people, dates, places, or events, but AI can still err. Verify every
-record, citation, inference, and conclusion before relying on or publishing it.
+**[GRAcie Community v10.5.0-rc.3 · Free public preview](https://github.com/DigitalArchivst/Open-Genealogy/blob/main/GETTING-STARTED.md#try-gracie-community)**
 
-## Release Status
+Want to compare two records? [Try the offline workshop](../../GETTING-STARTED.md#offline-workshop). You can use it without installing a skill or uploading a record.
 
-v10.0.0-beta.1 is a beta (prerelease) for evaluation ahead of
-v10.0.0. It is not the current stable product release.
+- [Community Chat and Knowledge ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Chat-Knowledge.zip) · [Chat setup](../../GETTING-STARTED.md#community-chat)
+- [Community Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Agent.zip) · [Agent setup](../../GETTING-STARTED.md#community-agent)
+- [Community source and guides](../gracie-community/README.md) · [Preview notes](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3)
+- [Stable GRA v9 downloads for everyday research](../../GETTING-STARTED.md#start-with-gra-v920)
+
+For Community, select `gracie-community`. The `gra` source files in this directory belong to the earlier beta. Keep private material out of AI tools and check every conclusion yourself.
+
+## Earlier beta
+
+v10.0.0-beta.1 is a beta retained for people reproducing the earlier experiment. The instructions below apply to that version and its stable v9 alternatives only. Its local lead-following and self-verification tools are outside Community.
 
 - **Current stable downloads (recommended for everyday research):**
   - **Stable Agent Skill ZIP:** Download [gra-skill-v9.2.1.zip](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) from the [v9.2.1 packager release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1) (reproducible package containing the stable v9.2.0 runtime).
   - **Stable Chat Edition:** Download [research-assistant-v9.2.0-chat.md](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) or view the [immutable v9.2.0 Chat file](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) from the [v9.2.0 release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.2.0).
-- **What is new in the beta:**
+- **What the earlier beta tested:**
   - **Bounded auto-research:** Follow local text leads with a lookup limit and a log you can resume.
   - **Self-verification:** Structured checking of claims against supplied evidence, paired in the Agent Skill package with the seventh allowlisted runtime file, `scripts/verify_evidence.py`.
 - **Historical continuity:** The [v9.2.0 release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.2.0), [v9.0.0 release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.0.0), and retained v8.5 historical links remain unchanged.
@@ -209,9 +213,9 @@ for every research conclusion.
 
 | Platform | Support status | Verification note |
 | --- | --- | --- |
-| Claude Desktop / Cowork | Native skill workflow | v10.0.0-beta.1 package schema is structurally validated offline; interactive beta upload tests are tracked separately before v10.0.0 final. |
-| Claude Code | Native directory skill workflow | Seven-file layout validated offline; interactive beta session tests are tracked separately before v10.0.0 final. |
-| OpenAI Codex | Native skill-directory support | Includes `agents/openai.yaml`; interactive beta session tests are tracked separately before v10.0.0 final. |
+| Claude Desktop / Cowork | Native skill workflow | v10.0.0-beta.1 package schema is structurally validated offline; interactive beta upload tests are outside the Community preview. |
+| Claude Code | Native directory skill workflow | Seven-file layout validated offline; interactive beta session tests are outside the Community preview. |
+| OpenAI Codex | Native skill-directory support | Includes `agents/openai.yaml`; interactive beta session tests are outside the Community preview. |
 | Other Agent Skills clients | Expected standards-based compatibility | Follow the client's documented install steps; do not assume universal ZIP upload support. |
 | Plain chat with supplied materials | Copy-paste / uploaded text without live tools | Uses the generated Chat Edition strictly on materials you supply; no web search or local `scripts/verify_evidence.py` execution. |
 | Chat with optional tools | Text only for this beta | Leave browsing and file tools off. |

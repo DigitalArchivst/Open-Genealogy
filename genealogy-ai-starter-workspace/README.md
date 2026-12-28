@@ -6,6 +6,8 @@ Welcome. This folder is a ready-to-use AI research workspace for genealogists.
 
 It was introduced for Steve Little's Ontario Ancestors Virtual Conference 2026 session, "New AI Tools That Work on Your Machine." It is designed to open in tools such as OpenAI Codex, Claude Code, and Claude Cowork.
 
+Looking for GRAcie? The [Community preview](../GETTING-STARTED.md#try-gracie-community) and [stable GRA v9](../GETTING-STARTED.md#start-with-gra-v920) are separate downloads. You can try either without this workspace.
+
 ## Before You Open This Folder
 
 This workspace may be stored on your computer, but standard Codex, Claude Code,

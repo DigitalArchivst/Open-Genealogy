@@ -1,5 +1,14 @@
 # Changelog
 
+## GRAcie Community v10.5.0-rc.3 · Free public preview
+
+[Try the workshop, Chat, or Agent Skill](GETTING-STARTED.md#try-gracie-community) · [Downloads and checksums](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3)
+
+- Compare conflicting records, record searches, and draft a family page in an offline workshop.
+- Use four guides in both editions. Try local GEDCOM exercises with the Agent kit.
+- Keep research and verification under human direction. The earlier beta’s automatic lead-following and AI self-verification are outside this preview.
+- Keep v9.2.0 as the stable product and v9.2.1 as the stable Agent package.
+
 ## v10.0.0-beta.1 · Auto-research and self-verification
 
 The beta can follow a clue into a second record, record what it

@@ -4,6 +4,19 @@ Python scripts for release packaging and audio transcription.
 
 ## Release Packaging
 
+### Community preview
+
+To reproduce [the Community pair](../GETTING-STARTED.md#try-gracie-community), use Python 3.10 or newer at the repository root at `v10.5.0-rc.3` with a fresh output directory.
+
+```bash
+python scripts/package_gracie_community.py dist/community
+python -m unittest scripts.tests.test_gra_release_integrity scripts.tests.test_gracie_community
+```
+
+The builder takes 11 files from `skills/gracie-community` and two setup files from `research/gracie-community`. Chat reuses the four guides and license from the Agent kit. Stored ZIP entries, fixed metadata, and exact source bytes keep the builds reproducible. The release checker pins both full SHA-256 values to this specific tag. New tags require a separate review.
+
+### Stable downloads and earlier beta
+
 For a ready-to-install copy, use the [GRA Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip). To reproduce that asset, check out [the component tag](https://github.com/DigitalArchivst/Open-Genealogy/tree/gra-agent-packager-v9.2.1). The release used Python 3.12.10, zlib 1.3.1, DEFLATE level 6, and a checkout where `skills/gra/LICENSE` has 437 CRLF line endings. The tagged builder emits `gra-skill-v9.2.0.zip` for the embedded runtime. Validate it as 9.2.0 and copy it to the distribution name `gra-skill-v9.2.1.zip`. The builder on `main` uses level 9 and LF-normalized inputs.
 
 - **generate_chat_edition.py**: Generates the v10.0.0-beta.1

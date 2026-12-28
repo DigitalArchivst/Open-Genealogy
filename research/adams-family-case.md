@@ -19,6 +19,6 @@ An Olympic sailor and the second US president share two names. What connects the
 
 The records support several relationships. They leave two essential questions open. Even if we verified every word of the summaries, we would still need to establish maternity and connect the boy in Quincy with the father in Boston. A good research log preserves both questions for the next search.
 
-[Try the beta's five-read exercise](../skills/gra/README.md#first-case-with-public-records) to see what a quotation check can settle.
+[Compare the summaries in the Community workshop](../GETTING-STARTED.md#offline-workshop), or [try the earlier v10.0 beta’s five-read exercise](../skills/gra/README.md#first-case-with-public-records) to see what a quotation check can settle.
 
 This is a draft for human verification before use.

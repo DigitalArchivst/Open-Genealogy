@@ -2,7 +2,7 @@
 
 > **Historical tour.** This is an archival onboarding script from before the GRA
 > v9 two-edition route. It is retained as a historical artifact, not as a
-> complete current tour. Start with the [GRA v9 Agent Skill or Chat Edition](README.md#start-with-gra-v920), use [INDEX.md](INDEX.md) for the current catalog,
+> complete current tour. Start with the [GRAcie Community preview](GETTING-STARTED.md#try-gracie-community) or [stable GRA v9](README.md#start-with-gra-v920), use [INDEX.md](INDEX.md) for the current catalog,
 > and see [GETTING-STARTED.md](GETTING-STARTED.md) for current setup guidance.
 
 ---

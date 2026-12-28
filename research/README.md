@@ -1,11 +1,10 @@
 <!-- markdownlint-disable MD013 -->
 
-# Research: Current GRA v9.2.0 And Retained History
+# Genealogical Research Assistant and research archive
 
-This folder preserves the research-prompt history of Open-Genealogy. For a new
-research workflow, begin with GRA v9.2.0 below. The earlier v9.0.0, v8.5, v8,
-v7, and v6.1 files remain at their existing paths for compatibility and historical
-study.
+**[GRAcie Community v10.5.0-rc.3](../GETTING-STARTED.md#try-gracie-community)** is the free public preview. [Compare two records offline](../GETTING-STARTED.md#offline-workshop), [download Chat and Knowledge](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Chat-Knowledge.zip), or [install the Agent Skill](../GETTING-STARTED.md#community-agent). [Read the Chat instructions](gracie-community/GRAcie-Chat.txt) and [setup notes](gracie-community/START-HERE.txt) here.
+
+For everyday research, use the [stable GRA v9 downloads](../GETTING-STARTED.md#start-with-gra-v920). The [earlier v10.0.0-beta.1 experiment](../skills/gra/README.md#earlier-beta) has different tools. Older prompts remain available for historical use.
 
 ## Safety Before Upload
 
@@ -16,7 +15,7 @@ or other sensitive details. If a record is too sensitive for the service you
 choose, do not send it. AI output is draft analysis: the human genealogist
 verifies records, citations, reasoning, and conclusions.
 
-## Current GRA v9.2.0
+## Stable GRA v9.2.0
 
 Choose the edition that matches how you work:
 
@@ -90,4 +89,4 @@ the records, evaluate the reasoning, resolve conflicts, and own the conclusion.
 The detailed v8 and v7 history remains in the retained files for readers who
 need it. Current lifecycle and release information is maintained in
 [CHANGELOG.md](../CHANGELOG.md). For v8.5 package and historical-path detail,
-see the [GRA legacy table](../skills/gra/README.md#legacy-v85-continuity).
+see the [GRA legacy links](../skills/gra/README.md#legacy-continuity).
