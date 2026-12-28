@@ -39,7 +39,7 @@ conclusion yourself.
 
 ### Offline workshop
 
-1. [View the workshop file](skills/gracie-community/assets/workshop.html) on GitHub. Seeing code is normal. Choose **Download raw file** near the top of the file. If you already have the Agent ZIP, extract it and look in `gracie-community/assets` instead.
+1. [View the workshop file](skills/gracie-community/assets/workshop.html) on GitHub. Seeing code is normal. Choose **Download raw file** near the top of the file. On a narrow screen, open **More file actions** (the three dots above the filename) and choose **Download**. If you already have the Agent ZIP, extract it and look in `gracie-community/assets` instead.
 2. Open the saved `workshop.html` in your browser. Choose **Practice**. No installation, account, or internet connection is needed once the file is saved.
 3. Read lines 8 through 10. Where does family 17 end? What does the word “boarder” tell you? Select **Compare your reading** to check.
 4. Try **Compare and log** for two records or **Family page** for a short printable account. Reloading clears the forms. Check what is visible in print preview before you save or share anything.
