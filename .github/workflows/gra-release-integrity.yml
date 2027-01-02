@@ -6,7 +6,7 @@ on:
       tag:
         description: Exact GRA product, beta, RC or packaging tag
         required: true
-        default: v10.5.0-rc.3
+        default: v10.6.0
         type: string
   release:
     types: [published, edited, released]
@@ -40,7 +40,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run offline release-integrity tests
-        run: python -m unittest scripts.tests.test_gra_release_integrity scripts.tests.test_gracie_community
+        run: python -m unittest scripts.tests.test_gra_release_integrity scripts.tests.test_gracie_community scripts.tests.test_gracie
 
       - name: Verify the exact published release
         run: >-

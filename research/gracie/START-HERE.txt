@@ -1,0 +1,11 @@
+GRAcie 10.6.0 • Genealogical Research Assistant • Free
+
+1. Extract this ZIP. To try GRAcie with no AI account, open assets/workshop.html in your browser and choose Practice.
+2. To use your usual AI chat, first save a dated copy of any instructions already there, and keep your own. If both sets will not fit, use a separate project. Then copy all of GRAcie-Chat.txt into its instructions area. If the service accepts knowledge or project files, add the five guides in the references folder, one at a time. Leave the assets and examples folders on your computer, and keep personal records out of this setup. If the service cuts the instructions short, stop and use the guides directly.
+3. Start a new chat. Ask “Can we try the 1880 exercise one step at a time?” The first question should let you decide where one family ends. If the chat cannot open the field guide, open references/field-guide.md yourself. The chat can still help with a short, safe excerpt.
+4. Try your own question about a person you know is deceased. Share only material you have permission to share. Remove anyone who might be alive and all private details. The chat company receives whatever you paste.
+5. Check the record, the reasoning, and the citations yourself. Your assistant may miss an instruction or make a mistake.
+
+The offline Workshop in this download can look inside a small GEDCOM copy and make a separate draft for one person or a family of three. The two Python tools come with the Agent download and run on your own computer. Never upload a tree to chat. If you used GRA v9 or the 10.5 preview, remove only the instructions and guides it added before you add these. Do not mix versions.
+
+Adapted from Steve Little’s GRA v9.2.0 and v10.5.0-rc.3 under CC BY-NC-SA 4.0. See LICENSE.

@@ -45,7 +45,7 @@ class CommunityTests(unittest.TestCase):
         self.assertEqual(self.zips, kit.build(ROOT))
         self.assertEqual((kit.AGENT, kit.CHAT), check.expected_asset_names(TAG))
         self.assertEqual(set(self.verify()), set(self.zips))
-        self.assertEqual(check.COMMUNITY_ZIPS[TAG],
+        self.assertEqual(check.GRACIE_FILES[TAG],
                          {n: hashlib.sha256(d).hexdigest() for n, d in self.zips.items()})
 
     def test_manifest_and_shared_guides(self):

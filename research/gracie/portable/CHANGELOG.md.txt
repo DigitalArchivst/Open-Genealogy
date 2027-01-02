@@ -1,0 +1,35 @@
+# What changed
+
+## 10.6.0, January 2027
+
+This version replaces GRA v9.2 and the 10.5.0-rc.3 preview. Both stay available.
+
+### If you used GRA v9.2
+
+- The method is the same. GRAcie still separates sources, information, and evidence, and still looks for conflicts before it reaches a conclusion.
+- GRAcie asks before each online lookup, makes one, and stops.
+- GRAcie explains DNA evidence in general. Version 9 could weigh a match's shared total beside your records. GRAcie does not work on a particular match.
+- GRAcie can help you prepare a small family file, which you check and save yourself. Version 9 left that to a separate skill.
+- There is an offline Workshop that needs no AI, and there are five guides.
+- The skill is `gracie`. Version 9 used `gra`. Turn off the older one.
+
+### If you used the 10.5 preview
+
+**New**
+
+- GRAcie now answers general questions about DNA evidence and testing risks. It still does not analyze matches.
+- A reviewed export of facts about people who are deceased, in `exchange.py`. It shows the whole draft in plain language and needs you to type a code before it saves.
+- One approved lookup now has a clear meaning. One request to one tool, then a report.
+- A correction keeps the earlier reading and lists the claims it reopens. The Workshop has a place for both.
+- Blank and filled forms for evidence, searches, identity, citations, exports, and review.
+- A fifth guide, `gedcom-exchange.md`, and the fictional Vale example.
+- A plugin, an MCP server, workspace instructions, and three shorter prompts.
+
+**Changed**
+
+- The name is GRAcie. The skill is `gracie`. The earlier preview used `gracie-community`.
+- `family_file.py` writes fictional practice only. It still inspects a copy of your own file.
+- Both Python tools refuse a file on a network drive they recognize, or behind a folder link.
+- The Workshop never cuts a long entry. It refuses obvious DNA data, web addresses, and file locations in a citation, marks fictional practice in the saved file, and asks for fresh checks when a name or source changes.
+
+**Moving from 10.5.** Turn off the older skill first. A selection made for the 10.5 tool does not open in `exchange.py`. Start a new one from `examples/family.json` and check each fact again.

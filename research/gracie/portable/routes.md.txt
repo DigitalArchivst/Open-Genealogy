@@ -1,0 +1,21 @@
+These are the routes actually tried, on Windows. "Lesson only" means the app opened the field guide and asked the first 1880 question without giving away the answer. Other behavior may still fail there.
+
+| Route | App and version | Date | Result | File used |
+| --- | --- | --- | --- | --- |
+| Skill | Claude Code 2.1.358 | January 2, 2027 | Tested, lesson only | `SKILL.md` |
+| Skill | Codex 0.180.0 | January 2, 2027 | Tested, lesson only | `SKILL.md` |
+| Plugin, one session | Claude Code 2.1.358 | January 2, 2027 | Tested, lesson only | `SKILL.md` |
+| MCP server | Claude Code 2.1.358, Python 3.12, `mcp` 2.4.1 | January 2, 2027 | Tested, lesson only | `server.py` |
+| Workspace instructions | Codex 0.180.0 | January 2, 2027 | Tested, lesson only | `AGENTS.md` |
+| Chat prompt and guides | Any chat app | | Untested | |
+| Generic, short, and ultra-short prompts | Any chat app | | Untested | |
+| Any route | Mac, Linux, phones, Claude Desktop, ChatGPT, Gemini | | Untested | |
+
+SHA-256 fingerprints of the files used in those tests, inside `01-full-package`. Yours should match.
+
+| File | SHA-256 |
+| --- | --- |
+| `skill/gracie/SKILL.md` | `e22c19d25de1e57bb83b8a3238bfc06a13967720fbaa4cb1ef7211629903a582` |
+| `skill/gracie/references/field-guide.md` | `c6dd4cff740cb0cad58ce393fe3a09d348972a1592fec168ddb11795a4eeee1d` |
+| `mcp/server.py` | `82fe0d6ce780b5cb2853b8968c5042dd31e05f76be1c1c9b7d70ec1f18d278f2` |
+| `instruction-set/AGENTS.md` | `b4119dcf6568f909c1414363015fc7edd38208825ab6c2759cb2ebc6f89076d7` |

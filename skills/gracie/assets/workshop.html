@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>GRAcie · Family history workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#1e3935;font:17px/1.5 system-ui,sans-serif}
+header{background:#153c37;color:#fffdf5;border-bottom:5px solid #cc9953}
+.wrap{width:min(1050px,92%);margin:auto}header .wrap,nav,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap{justify-content:space-between;padding:20px 0}header b{font: bold 29px Georgia}header small{color:#f8e7c5}
+h1,h2,h3{font:normal clamp(30px,4vw,47px)/1.13 Georgia,serif;letter-spacing:-.02em;margin:15px 0}h2{font-size:31px}h3{font-size:24px}
+p{margin:10px 0 18px}main{padding:21px 0}nav{border-bottom:1px solid #b8c1b7;padding-bottom:14px}
+button,input,textarea{font:inherit;border:1px solid #738881;border-radius:6px;min-width:0;max-width:100%;padding:10px;color:inherit;background:white}
+button{cursor:pointer;font-weight:600;padding:9px 16px;min-height:44px}
+button[aria-pressed=true],.primary{background:#165045;color:white;border-color:#165045}button:hover{box-shadow:0 0 0 2px #b77a2c}
+button:disabled{background:#eceee9;color:#59645d;border-color:#acb4ad;box-shadow:none;cursor:default}
+:focus-visible{outline:3px solid #ae6015;outline-offset:3px}section{padding-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+aside,article,fieldset{border:1px solid #ced6c8;border-radius:9px;background:#fffefa;padding:20px;margin:12px 0;min-width:0}
+aside{border-top:4px solid #b07836;background:#f4efe1}legend{padding:0 8px;font-weight:700}
+.eyebrow,dt{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a4815}
+label{display:block;margin:14px 0;font-weight:600}input:not([type=checkbox]),textarea{display:block;margin-top:5px;width:100%}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#165045;margin:0 6px 3px 0}
+.check{font-weight:400}small,footer{font-size:15px}footer{padding:22px 0 45px;border-top:1px solid #bcc8bd}
+textarea{resize:vertical}pre,dd,p,li{overflow-wrap:anywhere;white-space:pre-wrap}dd{margin:4px 0 17px}
+pre{font:15px/1.5 monospace;background:#eef2ed;padding:14px;max-height:400px;overflow:auto}
+[role=alert]{color:#902e1c;font-weight:bold}output{display:block;padding:12px 0;font-weight:600}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}article{border-top:4px solid #165045}
+[hidden]{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:740px){.grid,.two{grid-template-columns:minmax(0,1fr);gap:0}aside,fieldset{padding:14px}nav{gap:7px}button{padding:8px 11px}header .wrap{gap:4px}h2{font-size:26px}}
+@media print{header,nav,footer,main>p,main>h1,main>small,section:not(#card):not(#desk),#edit,.actions,button{display:none!important}body:not(.printable) #card,body.printable #card[hidden]{display:none!important}body:not(.printable):not(.notebook):before{content:"Check the selected page and approve it before printing."}.grid{display:block}body{background:white;color:black;font-size:12pt}.wrap{width:100%}article{border:0}h2{font-size:22pt}}
+#desk fieldset{margin:8px 0}#desk select{display:block;width:100%;padding:10px;background:white;border:1px solid #738881;border-radius:6px;font:inherit;color:inherit}
+#desk legend{padding:0 8px;font:22px Georgia}#sheet p{white-space:pre-wrap;overflow-wrap:anywhere}#title,#sheet h3{overflow-wrap:anywhere;min-width:0}.over{display:block;color:#902e1c;font-weight:600}#sheet strong{display:block;font-size:.85em;color:#476353}
+@media print{body:not(.notebook) #desk,body.notebook #desk>:not(#notes),body.notebook #notes>:not(#sheet){display:none!important}#sheet{padding:0}#sheet p{break-inside:avoid}#sheet h3{break-after:avoid}}
+</style></head>
+<body><header><div class="wrap"><b>GRAcie</b><small>Steve Little · 10.6.0</small></div></header>
+<main class="wrap"><h1>One record at a time</h1>
+<p>Work in your browser without sending a file to a chat service. Use fictional examples or public, non-sensitive information about people you know are deceased. This page has no upload or account. It cannot check consent or tell who is living.</p>
+<nav aria-label="Choose an activity">
+<button data-view="first" aria-pressed="true">Practice</button><button data-view="desk" aria-pressed="false">Compare and log</button><button data-view="card" aria-pressed="false">Family page</button><button data-view="read" aria-pressed="false">Inspect GEDCOM</button><button data-view="draft" aria-pressed="false">Make a draft</button>
+</nav>
+<noscript>Please enable local JavaScript in a browser to use the workshop.</noscript>
+<section id="first"><div class="grid"><div>
+<div class="eyebrow">Fictional census exercise</div><h2>Find the household boundary</h2>
+<article><b>8 &nbsp; Rowan Vale</b> · Head · Family 17<hr><b>9 &nbsp; Kit Vale</b> · Boarder · Family number blank<hr><b>10 &nbsp; Lee Wood</b> · Head · Family 18</article>
+<p>Find the last line of family 17. Decide what the record tells you about Kit’s relationship to Rowan.</p>
+<details><summary>Compare your reading</summary><p>Family 17 ends at line 9. Line 10 begins a new family. Kit appears as a boarder. That role and a shared surname leave kinship open. An index copied from this page supplies no independent confirmation. Other GRAcie exercises use unrelated fictional people named Vale. Why would the surname alone be a poor reason to connect them?</p></details>
+<button class="primary" id="example">Try this on a family page</button><p><small>Loads a fictional draft into an empty form. You can edit every field.</small></p></div>
+<aside><div class="eyebrow">Try a second record</div><h3>Two people with the same name</h3>
+<p>One baptism lists Clara North as a child of Anna and Elias. Another entry names a child of the same name with different parents. A household list names Anna and Clara without giving a relationship.</p>
+<p>Keep the entries separate. Compare dates, other people, and places before linking them. Leave the household child’s parents out of a draft. The baptism alone also leaves the couple’s marital roles open.</p>
+</aside></div></section>
+<section id="desk" hidden>
+<div class="eyebrow">Research notebook</div>
+<h2>Do these records tell the same story?</h2>
+<p>Compare one claim at a time. Enter short, safe excerpts about people known to be deceased. Your notes disappear on reload. Print a private copy if you want to keep them.</p>
+<form id="notes" autocomplete="off">
+<label>My question<input id="q" data-limit="160" placeholder="Was the boarder related to the head of the household?"></label>
+<div class="two" id="sides"></div>
+<label>What could explain both readings?<textarea id="alternative" data-limit="360" placeholder="Consider two people with the same name, copied information, or a different meaning of a word."></textarea></label>
+<label>Where I stand and what would change my mind<textarea id="claim" data-limit="360"></textarea></label>
+<h3>Research log</h3>
+<p>Record a planned search, a failed attempt, or the pages you actually read. Keep these separate. A blank search result alone cannot establish that someone was absent.</p>
+<div id="log"></div>
+<button type="button" id="add">Add another search</button>
+<h3>Print preview</h3>
+<p>The short version omits your question, readings, and search details. It includes only search status, record type, and your separately written public summary. Check it for identifying clues yourself.</p>
+<label class="check"><input type="checkbox" id="short">Prepare the short version</label>
+<label id="abstract" hidden>Public summary in your own words<textarea id="summary" data-limit="480" placeholder="A household entry gives a role, but kinship remains an open question."></textarea></label>
+<article id="sheet"></article>
+<label class="check"><input id="checked" type="checkbox">I checked this exact version for accuracy, privacy, and permission to use it.</label>
+<p id="unfinished" class="over" role="status" hidden>For each search you started, choose a status and a record type, or clear that row.</p>
+<button class="primary" type="button" id="printNotes" disabled>Print this version or save as PDF</button>
+<p><small>Check the print preview. Turn off browser headers and footers if they show a local filename or folder. Printed copies and saved PDFs remain after you clear this page.</small></p>
+</form>
+</section>
+
+<section id="card" hidden><div class="grid"><div id="edit"><h2>Write a family page</h2><p>Keep quotations exact. Label a paraphrase. Leave any unknown writer, date, or place open even in the final question.</p>
+<form id="fields" autocomplete="off"></form>
+<label class="check"><input id="cardOK" type="checkbox">I checked every field for accuracy, privacy, and permission to share.</label>
+<button class="primary" id="print" disabled>Print the page or save as PDF</button>
+<p><small>Check the print preview for clipping. Turn off browser headers and footers to omit the local file path.</small></p></div>
+<article id="paper"><div class="eyebrow">Family record</div><h2 id="title">Your title</h2><dl id="story"></dl><small>This is a draft for human verification before use.</small></article></div></section>
+<section id="read" hidden><div class="grid"><div><h2>Inspect a copy</h2>
+<p>GEDCOM is a text format for moving family history between programs. Choose a screened copy in UTF-8 GEDCOM 5.5.1, up to 2 MiB. The page reads counts and selected links in memory. It never adds those people to the draft.</p>
+<label class="check"><input id="safe" type="checkbox">I checked this copy for living people, sensitive notes, and private identifiers. I have permission to use it.</label>
+<label>Practice file<input id="file" type="file" accept=".ged" disabled></label>
+<output id="result" aria-live="polite"></output></div>
+<aside><h3>What the counts mean</h3><p>INDI is an individual entry. FAM groups related entries. SOUR identifies a source. A pointer like @I1@ refers to a record in that file only.</p><p>The inspector flags some missing, duplicate, and inconsistent links. Zero flags cannot establish identity, kinship, privacy, or full format compliance.</p></aside></div></section>
+<section id="draft" hidden><h2>Make a separate GEDCOM draft</h2>
+<div class="grid"><form id="ged" autocomplete="off"><label class="check"><input type="checkbox" id="lesson" checked>This is fictional practice. The saved file will say so. Clear this box only for real people you have confirmed are deceased.</label><p>Start with one person named in one record. If either name is missing or doubtful, keep the person on the family page. The export tool in the Agent download can record a name as not known.</p>
+<div id="one"></div><label class="check"><input type="checkbox" id="trio">Add two parents explicitly identified as husband and wife in this same record.</label>
+<fieldset id="extra" hidden disabled><legend>Recorded parents</legend><div id="parents"></div>
+<label class="check"><input type="checkbox" id="roles" required>I checked both parent links and the recorded husband and wife roles. No inference rests on household membership alone.</label></fieldset>
+<label>Source title<input required id="source" placeholder="Collection, place, year"></label><label>Precise locator<input required id="page" placeholder="Page and entry or image and line"></label>
+<label class="check"><input type="checkbox" required id="cite">I inspected the source. Each name and role is supported. The citation contains no private details, links, or file paths.</label>
+<button class="primary">Preview file</button><p id="issue" role="alert"></p></form>
+<div><aside><div class="eyebrow">GEDCOM 5.5.1</div><h3>Before saving</h3><p>Leave unsupported relatives out. This small writer cannot represent every family structure. It omits dates, events, private notes, and biological assumptions.</p><p>Use the spellings in the record. A father and mother may never have been spouses. If a role is uncertain, choose one person only.</p><p>After saving, inspect the file here and open it only in a new, empty practice tree. Compare every name, link, and citation with the record. Keep your original tree unchanged.</p></aside>
+<div id="review" hidden><h3 tabindex="-1" id="reviewHead">Review the exact file</h3><p id="omissions"></p><pre tabindex="0" id="body"></pre>
+<label class="check"><input type="checkbox" id="approve">I approve this exact draft. I will open it only in a new, empty practice tree.</label><button id="save" class="primary" disabled>Save draft .ged</button></div></div></div></section>
+<p class="actions"><button id="clear">Clear all entries</button> <small id="status" role="status"></small></p></main>
+<footer class="wrap">GRAcie · Steve Little · CC BY-NC-SA 4.0<br>Keep downloaded files private. Clearing entries does not delete files you saved.</footer>
+<script>
+'use strict';
+const GRA = (() => {
+  const version='10.6.0';
+  // GEDCOM 5.5.1 VERSION_NUMBER has a 15-character ceiling.
+  const exportVersion=version;
+  const byteLength = s => new TextEncoder().encode(s).length;
+  function requireThat(value, message) { if(!value) throw new Error(message); }
+  const placeholders=['unknown','unk','unnamed','notknown','noname','nn','lnu','fnu'];
+  const dna=/\b(?:gedmatch|ancestry ?dna|23 ?and ?me|ftdna|family ?tree ?dna|my ?heritage ?dna|haplogroups?|haplotypes?|centimorgans?|(?:x|y|mt|at)? ?dna|autosomal|chromosomes?|snps?\d*|rs\d{4,})\b|\bd\.n\.a\b|\b(?:shared match(?:es)?|match list)\b/i;
+  // The Python tool uses these same rules. "Kit" is also a given name, so a bare year after it is not a kit number.
+  const kit=/\bkits?[\s:_=(\[{\u2013\u2014-]*(?:id|number)\b|\bkits?[\s:_=(\[{\u2013\u2014-]*(?:no\.|#|n\xb0)[\s:#_=(\[{\u2013\u2014-]*(?:[a-z]{1,3}[\s:_=(\[{\u2013\u2014-]*|[a-z]{4,6}[_\u2013\u2014-]?)?\d|\bkits?[\s:_=(\[{\u2013\u2014-]*no(?![a-z])[\s:#_=(\[{\u2013\u2014-]*(?:[a-z]{0,6}[_\u2013\u2014-]?\d|[a-z]{1,2}[\s\u2013\u2014-]+(?!(?:1\d{3}|20[0-2]\d)s?\b)\d)|\bkits?[\s:_=(\[{\u2013\u2014-]*(?!(?:ca?|[bdm]|[a-z]{3})?[\u2013\u2014-]?(?:1\d{3}|20[0-2]\d)s?\b|(?:fhl|dgs|gs|lds|mss?|rg)[\u2013\u2014-])[a-z]{0,3}[\u2013\u2014-]?\d{3,}[a-z]{0,3}\b|\bkits?[\s:_=(\[{\u2013\u2014-]*[a-z][\s_\u2013\u2014-]+(?!(?:1\d{3}|20[0-2]\d)s?\b)\d{4}\b|\bkits?[\s:_=(\[{\"'.;|*\/\u2013\u2014\u2018\u2019\u201c\u201d-]*(?!(?:fhl|dgs|gs|lds|mss?|rg)\b|s\s+(?:1[5-9]|20)\d\d[01]\d[0-3]\d\b)[a-z]{0,3}[\s._\u2013\u2014-]*\d{5,}|\bkits?\s*,\s*(?:(?:#|no\.?|id)[\s#(\[]*[a-z]{0,6}[\s_\u2013\u2014-]*\d{5,}|(?!(?:1[5-9]|20)\d\d[01]\d[0-3]\d\b|(?:fhl|dgs|gs|lds|mss?|rg)\b)(?:[a-z]{1,3}[\s_\u2013\u2014-]?)?\d{6,})|(?=.*\d\s*cms?\b)(?=.*\b(?:match(?:es)?|shared|segments?)\b)/i;
+  const marked=/\bkits?(?:\s*[(\/]s\b\)?|[\W_]+(?:codes?|refs|references|match(?:es)?|compared)\b|['\u2019]s[\W_]+ids?\b|\s*:(?=\s*[a-z]{4,6}\d{5,}))[\W_]*(?:[a-z][\W_]*){0,6}(?:\d[\W_]?){4,}|\bkits?\b[^\d,;]{0,40}(?<![a-z\d])(?!ms)[a-z]{1,2}-?\d{6,7}\b|\bkits?(?:['\u2019]s[\W_]*(?:ids?|i\.d|no|nos|num|nr|numbers?|n\xb0|#|code|ref)|[^\w,]*ref)(?![a-z])[\W_]*(?:[a-z][\W_]*){0,3}(?:\d[\W_]?){5,}|\bkits?[\W_]*(?:(?:ids|numbers|nos|n\.o|i\.d|num|nr|code)\b|no\b(?:\s+\.|\s*[,;\/=\u2010-\u2015\u2018-\u201d\x22\x27-]))[\W_]*(?:[a-z][\W_]*){0,6}\d|\bkits?(?:[\W_]*#|[\W_]*no\b(?=\s*(?:[:#(\[]|(?!(?:by|in)\s+\d{4}\b)[a-z](?:[\W_]*[a-z]){0,2}[\W_]*\d|[a-z](?:[\W_]*[a-z]){3,5}[\W_]*\d{5,}))|(?:[^\w,]|_)*(?:no\.|n\xb0|number\b)|[\W_]*id\b|[\W_]*,[\W_]*(?:no\.|no\b(?=\s*[:#\d])|n\xb0|number\b)(?!\s*(?:\d{1,3}\s+(?:of\s+\d+\b(?!\s+kits?\b)|in\s+(?:the\s+)?(?:bundle|box|series|folder|volume|book)\b)|\d{1,5}\s+(?:(?:[a-z.'\u2019-]+|\d+(?:st|nd|rd|th))\s+){1,3}(?:street|road|avenue|lane|drive|boulevard|court|way|blvd|st|rd|ave|ln|dr|ct)\b)))[\W_]*(?:[a-z][\W_]*){0,6}\d|\bkits?[\W_]+[a-z][\])]\s*\d{5,}|\bkits?\b.*\d\s+(?:(?:total|people|persons|individuals|close|closer|distant|new|shared|high|strong|possible|likely|top|genetic|autosomal|dna)\s+){0,3}(?:matches(?!\s+the\b)|tested|testers?)\b/i;
+  const web=/\b(?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|info|io|us|uk|ca|au|nz|ie|de|fr|nl|eu|invalid|example)(?::\d+\b|[\/?#])|(?<![\w.-])(?:[a-z0-9-]+\.)+(?:(?:se|dk|fi|is|es|it|pl|cz|at|be|lu|hu|gr|il|in|jp|za|br|mx|ar|cl|family|museum|online|app|site|wiki|scot|wales|quebec)(?::\d{1,5}\b|[\/?]|#[a-z])|co(?::\d{1,5}\b|[\/?#])|(?:no|pt|ch)(?:(?::\d{1,5})?[\/?]|#)[a-z])|(?<![\w.-])(?!(?:(?:reg|(?:fhl\.)?film|cert|entry)\.no|(?:vol|bk)\.(?:[ivxlcdm]+|\d+)\.(?:no|pt|ch)):\d+(?![\w\/?#]))(?:[a-z0-9-]+\.)+(?:no|pt|ch|co)(?::\d{1,5}\b|\/\d[^\/\s]*\/(?=\S*[a-z])\S|\/\d{5,}\b)|(?<![\w.-])(?:[a-z0-9-]+\.)+[a-z0-9-]{2,}\.(?:co|com|org|net|gov|gob|ac|edu)\.(?:uk|jp|za|br|mx|au|nz|kr|tr|th)\b|(?<![\w.-])(?:[a-z0-9-]+\.)+[a-z]{2,}:\d{1,5}\/(?=\S*[a-z])[^\/\s]+\/\S|(?<![\w.-])[agt]\.(?:co|me)\/\S|(?<![\w.-])(?!(?:vol|bk|pt|ch|fol|no|pp?|pg|sec|ser|lib|ed|st|ste|mt|ft|co|twp|par|dist|rev|dr|mrs?|capt|col|sgt|hon|lt|lieut|maj|gen|fhl|soc|mass|bapt|wm|jas|thos|chas|edw|geo|jno|robt|benj|saml|so)s?\.[^.\s\/]+\/)(?:[a-z0-9-]+\.)*[a-z0-9-]{2,}\.[a-z]{2,}\/|(?<![\w.-])(?!(?:(?:reg|(?:fhl\.)?film|cert|entry)\.no|(?:vol|bk)\.(?:[ivxlcdm]+|\d+)\.(?:no|pt|ch)):\d+(?![\w\/?#]))(?!(?:vol|bk|pt|ch|fol|no|pp?|pg|sec|ser|lib|ed|st|ste|mt|ft|co|twp|par|dist|rev|dr|mrs?|capt|col|sgt|hon|lt|lieut|maj|gen|fhl|soc|mass|bapt|wm|jas|thos|chas|edw|geo|jno|robt|benj|saml|so)s?\.)(?:[a-z0-9-]+\.)*[a-z0-9-]{2,}\.[a-z]{2,}(?::(?:80|443|\d{4,5})\b|:\d{1,5}\/[a-z]|\?\w|#[a-z])|\b(?![a-z0-9-]+\.(?:co|com|org|net|gov|govt|gob|gouv|go|gc|ac|edu)\.[a-z]{2}\b|(?:vol|bk|pt|ch|fol|no|pp?|pg|sec|ser|lib|ed|st|ste|mt|ft|co|twp|par|dist|rev|dr|mrs?|capt|col|sgt|hon|lt|lieut|maj|gen|fhl|soc|mass|bapt|wm|jas|thos|chas|edw|geo|jno|robt|benj|saml|so)s?\.[a-z-]+\.[a-z]{2}\b(?![\/:?#]|\.(?:com|org|net|gov|edu|info|io|us|uk|ca|au|nz|ie|de|fr|nl|eu|invalid|example)\b))(?:[a-z0-9-]+\.)+[a-z0-9-]{2,}\.(?:com|org|net|gov|edu|info|io|us|uk|ca|au|nz|ie|de|fr|nl|eu|invalid|example)\b|(?<![\w.-])(?!(?:vol|bk|pt|ch|fol|no|pp?|pg|sec|ser|lib|ed|st|ste|mt|ft|co|twp|par|dist|rev|dr|mrs?|capt|col|sgt|hon|lt|lieut|maj|gen|fhl|soc|mass|bapt|wm|jas|thos|chas|edw|geo|jno|robt|benj|saml|so)s?\.|[a-z0-9-]+\.(?:co|com|org|net|gov|govt|gob|gouv|go|gc|ac|edu)\.[a-z]{2}\b)(?:m|[a-z0-9-]{2,})\.(?:[a-z0-9-]{2,}\.)+[a-z]{2,}\b/i;
+  const place=/\\|(?:^|[\s\"'(\[,;:=])(?:[a-z]:\/|[a-z]:[^\/\s:\"<>|?*]*\.(?:ged|gedcom|ftmb?|rmtree|rmgc|json|csv|rtf|pdf|jpe?g|png|heic|webp|tiff?|txt|docx?|xlsx?|html?|zip)\b|~\/|\/\/\S|\.{1,2}\/\S|(?:\$(?:home|env:\w+)|%\w+%)\/|\/[^\s\/]+\/\S|\/[^\s\/]+\/.*\.(?:ged|gedcom|ftmb?|rmtree|rmgc|json|csv|rtf|pdf|jpe?g|png|heic|webp|tiff?|txt|docx?|xlsx?|html?|zip)\b|(?:[a-z]:(?=\S)|\/(?!\/))[^\/:\"<>|?*]*\.(?:ged|gedcom|ftmb?|rmtree|rmgc|json|csv|rtf|pdf|jpe?g|png|heic|webp|tiff?|txt|docx?|xlsx?|html?|zip)\b)|\bfile:\/|\S\/[^\/:\"<>|?*]*\.(?:ged|gedcom|ftmb?|rmtree|rmgc|json|csv|rtf|pdf|jpe?g|png|heic|webp|tiff?|txt|docx?|xlsx?|html?|zip)\b/i;
+  const site=/(?<![\w.-])(?!(?:(?:reg|(?:fhl\.)?film|cert|entry)\.no|(?:vol|bk)\.(?:[ivxlcdm]+|\d+)\.(?:no|pt|ch)):\d+(?![\w\/?#]))(?!(?:vol|bk|pt|ch|fol|no|pp?|pg|sec|ser|lib|ed|st|ste|mt|ft|co|twp|par|dist|rev|dr|mrs?|capt|col|sgt|hon|lt|lieut|maj|gen|fhl|soc|mass|bapt|wm|jas|thos|chas|edw|geo|jno|robt|benj|saml|so)s?\.)(?:[a-z0-9-]+\.)*[a-z0-9-]{2,}\.(?:(?:com|org|net|gov|edu|info|io|us|uk|ca|au|nz|ie|de|fr|nl|eu|invalid|example)|no|pt|ch|co|(?:se|dk|fi|is|es|it|pl|cz|at|be|lu|hu|gr|il|in|jp|za|br|mx|ar|cl|family|museum|online|app|site|wiki|scot|wales|quebec))\b/i;
+  // JavaScript ends a word at an accented letter. These copies do not, so Élin and Édna stay whole words.
+  const whole=r=>new RegExp(r.source.replace(/\\([{"])/g,'$1').replace(/\\w/g,'[\\p{L}\\p{N}_]').replace(/\\b/g,'(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))'),r.flags+'u');
+  const dnaWord=whole(dna),kitWord=whole(kit),cmWord=whole(/\d\s*cMs?\b/),placeWord=whole(place),linkWord=whole(/:\/\/|\bwww\.|\b(?:https?|ftp|mailto):|\bdata:(?:;[a-z0-9_.-]+=[^;,\s]+)*(?:;base64)?,(?=\s*\S)|\bdata:(?:text|image|audio|video|font|application|message|model|multipart)\/[^,\s]*,/i);
+  // Fold look-alike characters and every kind of digit, and the Turkish i, for the rules only. Digits come in runs of ten.
+  const screening=s=>s.normalize('NFKC').replace(/[İı]/gu,'i').replace(/\p{Nd}/gu,c=>{const p=c.codePointAt(0);let k=0;while(/\p{Nd}/u.test(String.fromCodePoint(p-k-1)))k++;return String(k%10);});
+  // Treat an accented letter as a plain one, for the web rules only. The citation itself never changes.
+  const webShape=s=>screening(s).replace(/[^\x00-\x7f]/gu,c=>/[\p{L}\p{N}]/u.test(c)?'x':c);
+  function clean(input,label,limit,name=false){
+    requireThat(typeof input==='string',label+' is missing.');
+    let s=input.normalize('NFC').trim();
+    requireThat(s && byteLength(s)<=limit,label+' needs 1–'+limit+' UTF-8 bytes.');
+    requireThat(!/[\x00-\x1F\x7F-\x9F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFFFD\uFEFF<>@]/u.test(input) && !/[\ud800-\udfff]/u.test(input),label+' contains a reserved or control character.');
+    requireThat(!/[\p{Cf}\p{Co}\p{Cn}]/u.test(input),label+' contains an unsupported invisible or reserved character.');
+    if(!name)requireThat(!linkWord.test(screening(s)),label+' should be a short printed citation. Leave out web and file addresses.');
+    const t=screening(s),shape=webShape(s),folded=t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+    if(name)requireThat(!placeholders.includes(folded.replace(/ /g,'')),label+' is a placeholder word. Keep this person on the family page until the record gives a name.');
+    else {
+      requireThat(!dnaWord.test(t)&&!dnaWord.test(folded)&&!kitWord.test(t)&&!marked.test(shape)&&!cmWord.test(t),label+' looks like DNA kit or match data. Leave DNA data out of this file.');
+      requireThat(!/[<>@]/.test(t)&&!web.test(shape),label+' contains a web or email address. Keep it in your notes. If this is only an abbreviation, put a space after its period.');
+      requireThat(!placeWord.test(t),label+' contains a file location. Keep it in your notes.');
+    }
+    if(name) requireThat(/\p{L}/u.test(s) && /^[\p{L}\p{M}][\p{L}\p{M} '\u2019\u02bc.\-]*$/u.test(s),label+' accepts letters, spaces, apostrophes, periods, and hyphens.');
+    return s;
+  }
+  function only(obj,fields){
+    requireThat(obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>fields.includes(k)),'Unsupported data. Review the selection again.');
+  }
+  function check(raw){
+    only(raw,['lesson','people','families','sources']);
+    requireThat(typeof raw.lesson==='boolean','Say whether this is fictional practice.');
+    const {people,families,sources}=raw;
+    for(const x of [people,families,sources])requireThat(Array.isArray(x),'Missing record list.');
+    requireThat(sources.length===1 && ((people.length===1 && families.length===0) ||
+      (people.length===3 && families.length===1 && families[0].child===1 &&
+      families[0].husband===2 && families[0].wife===3)), 'Use one person or one supported trio and one citation.');
+    const ref=(n,items)=>Number.isInteger(n)&&n>=1&&n<=items.length;
+    const src=sources.map(s=>{
+      only(s,['title','page']);
+      return {title:clean(s.title,'Source title',145),page:clean(s.page,'Record locator',130)};
+    });
+    const seen=new Set(), used=new Set(), children=new Set(), parents=new Map(), couples=new Set();
+    const persons=people.map(p=>{
+      only(p,['given','surname','source','cleared']);
+      requireThat(p.cleared===true,'Each person needs a separate deceased-person and permission check.');
+      requireThat(ref(p.source,src),'A person is missing a citation.');
+      const given=clean(p.given,'Given name',70,true),surname=clean(p.surname,'Surname',70,true);
+      requireThat(Array.from(given+' /'+surname+'/').length<=120,'This full name exceeds the GEDCOM name limit. Preserve the complete spelling in your notes. Do not shorten it to fit.');
+      const key=(given+' '+surname).toLocaleLowerCase('en').replace(/[\s.'’\u02bc-]/gu,'');
+      requireThat(!seen.has(key),'Two names match. Keep candidates separate outside this small writer.');
+      seen.add(key); used.add(p.source);
+      return {given,surname,source:p.source};
+    });
+    let groups=families.map(f=>{
+      only(f,['husband','wife','child','source','confirmed']);
+      requireThat(f.confirmed===true,'Leave uncertain families out of the export.');
+      const trio=[f.husband,f.wife,f.child];
+      requireThat(trio.every(n=>ref(n,people)) && new Set(trio).size===3,'A family needs three different reviewed people.');
+      requireThat(ref(f.source,src),'A family needs a citation.');
+      requireThat(!children.has(f.child),'Multiple parent groups require separate review.');
+      children.add(f.child);
+      const pair=trio.slice(0,2).sort().join('-');
+      requireThat(!couples.has(pair),'This small writer supports one child per couple.');
+      couples.add(pair);
+      parents.set(f.child,[f.husband,f.wife]); used.add(f.source);
+      return {husband:f.husband,wife:f.wife,child:f.child,source:f.source};
+    });
+    function visit(id,path){
+      requireThat(!path.includes(id),'A person cannot be their own ancestor.');
+      for(const p of parents.get(id)||[])visit(p,path.concat(id));
+    }
+    for(const id of children)visit(id,[]);
+    requireThat(used.size===src.length,'Remove unused citations first.');
+    return {lesson:raw.lesson,people:persons,families:groups,sources:src};
+  }
+  function surnameName(p){return p.given+' /'+p.surname+'/';}
+  function serialize(raw){
+    const {lesson,people,families,sources}=check(raw);
+    const lines=['0 HEAD','1 SOUR GRACIE','2 VERS '+exportVersion,'2 NAME GRAcie',
+      '1 SUBM @U1@','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8',
+      '1 NOTE '+(lesson?'FICTIONAL PRACTICE. ':'')+'Keep separate from your family tree. This is a draft for human verification before use.',
+      '0 @U1@ SUBM','1 NAME '+'Private researcher'];
+    function cite(level,n){lines.push(level+' SOUR @S'+n+'@',(level+1)+' PAGE '+sources[n-1].page);}
+    people.forEach((p,i)=>{
+      const id=i+1;
+      lines.push('0 @I'+id+'@ INDI','1 NAME '+surnameName(p),'2 GIVN '+p.given,'2 SURN '+p.surname);
+      cite(2,p.source);
+      families.forEach((f,j)=>{
+        if(f.child===id) lines.push('1 FAMC @F'+(j+1)+'@');
+        if(f.husband===id||f.wife===id) lines.push('1 FAMS @F'+(j+1)+'@');
+      });
+      cite(1,p.source);
+    });
+    families.forEach((f,i)=>{
+      lines.push('0 @F'+(i+1)+'@ FAM','1 HUSB @I'+f.husband+'@','1 WIFE @I'+f.wife+'@','1 CHIL @I'+f.child+'@',
+      '1 NOTE Roles as recorded. No marriage date or biological status asserted.');
+      cite(1,f.source);
+    });
+    sources.forEach((s,i)=>lines.push('0 @S'+(i+1)+'@ SOUR','1 TITL '+s.title));
+    lines.push('0 TRLR');
+    requireThat(lines.every(line=>byteLength(line)<=248),'Line too long. Shorten the source title or locator.');
+    const output=lines.join('\r\n')+'\r\n';
+    const checkup=inspect(new TextEncoder().encode(output));
+    requireThat(checkup.people===people.length&&checkup.families===families.length&&checkup.sources===sources.length&&checkup.issues===0,'Output structure needs review. Nothing saved.');
+    return output;
+  }
+  function preview(raw){ return Object.freeze({body:serialize(raw),snapshot:JSON.stringify(raw),named:raw.sources.some(s=>site.test(webShape(s.title))||site.test(webShape(s.page)))}); }
+  function approve(raw,prepared,ok){
+    requireThat(ok===true && prepared && prepared.snapshot===JSON.stringify(raw),'Review the current selection and confirm it first.');
+    const output=serialize(raw);
+    requireThat(prepared.body===output,'The preview changed. Review it again.');
+    return output;
+  }
+
+  const maxBytes=2*1024*1024;
+  function inspect(bytes){
+    requireThat(bytes instanceof Uint8Array && bytes.byteLength>0 && bytes.byteLength<=maxBytes,'Choose a nonempty, uncompressed .ged file up to 2 MiB.');
+    let text;
+    try {text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+    catch(e){throw new Error('This file could not be read as UTF-8. Export a UTF-8 copy of the original.');}
+    requireThat(!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text),'Unrecognized file encoding or control characters.');
+    let lineCount=1;
+    for(let i=0;i<text.length;i++){
+      if(text[i]==='\n'||(text[i]==='\r' && text[i+1]!=='\n'))lineCount++;
+      if(lineCount>80001)throw new Error('Use a smaller copy with at most 80,000 lines.');
+    }
+    const lines=text.replace(/\r\n|\r/g,'\n').replace(/\n+$/,'').split('\n');
+    requireThat(lines.length<=80000 && lines[0]==='0 HEAD' && lines.at(-1)==='0 TRLR','Expected a complete GEDCOM with HEAD and TRLR and up to 80,000 lines.');
+    let top='',rec='',headerPart='',prev=-1,version='',encoding='',form='',submitters=0,submissions=0,submissionLinks=0,systems=0,gedc=0,familyLinks=0,childLinks=0,issues=0,sourceRefs=0;
+    const ids=new Map(),pointers=[],links=new Set(),singleRoles=new Set(),positions=new Map(),totals={INDI:0,FAM:0,SOUR:0};
+    for(const [index,line] of lines.entries()){
+      requireThat(line.length<=4096,'A line exceeds this inspector’s size limit.');
+      const m=line.match(/^([0-9]{1,2}) (?:@([^@\s]+)@ )?([A-Za-z0-9_]+)(?: (.*))?$/u);
+      requireThat(m,'Cannot read the structure at line '+(index+1)+'. Check the original and its encoding.');
+      const [,depth,id,,raw='']=m,tag=m[3].toUpperCase(),n=Number(depth);
+      requireThat(n<=prev+1 && n<100 && (!id||n===0),'Unexpected nesting at line '+(index+1)+'.');
+      prev=n;
+      if(n===0){
+        requireThat((tag!=='HEAD'||index===0)&&(tag!=='TRLR'||index===lines.length-1),'More than one header or trailer.');
+        top=tag; rec=id||'';
+        if(id){requireThat(!ids.has(id),'Duplicate record identifier at line '+(index+1)+'.');ids.set(id,tag);}
+        if(Object.hasOwn(totals,tag)){requireThat(id,'A record has no identifier at line '+(index+1)+'.');totals[tag]++;}
+        if(!id&&['SUBM','SUBN'].includes(tag))issues++;
+        if(tag==='SUBN'&&++submissions===2)issues++;
+        continue;
+      }
+      if(top==='HEAD'){
+        if(n===1)headerPart=tag;
+        if(n===1&&tag==='GEDC')requireThat(++gedc===1,'Repeated GEDCOM declaration.');
+        if(n===2&&headerPart==='GEDC'&&tag==='VERS'){requireThat(!version&&raw,'Missing or repeated GEDCOM version.');version=raw;}
+        if(n===2&&headerPart==='GEDC'&&tag==='FORM'){requireThat(!form&&raw,'Missing or repeated GEDCOM form.');form=raw.toUpperCase();}
+        if(n===1&&tag==='SOUR'){systems++;if(!raw.trim())issues++;}
+        if(n===1&&tag==='SUBM'){submitters++;const s=raw.match(/^@([^@\s]+)@$/u);if(s)pointers.push({id:s[1],type:'SUBM'});else issues++;}
+        if(n===1&&tag==='SUBN'){if(++submissionLinks===2)issues++;const s=raw.match(/^@([^@\s]+)@$/u);if(s)pointers.push({id:s[1],type:'SUBN'});else issues++;}
+        if(tag==='NOTE'){const s=raw.match(/^@([^@\s]+)@$/u);if(s)pointers.push({id:s[1],type:'NOTE'});else if(/^@(?![@#])/.test(raw))issues++;}
+        if(n===1&&tag==='CHAR'){requireThat(!encoding&&raw,'Missing or repeated character set.');encoding=raw.toUpperCase();}
+        continue;
+      }
+      const ptr=raw.match(/^@([^@\s]+)@$/u);
+      if(!ptr&&/^@(?![@#])/.test(raw))issues++;
+      const role=({FAMC:'FAM',FAMS:'FAM',CHIL:'INDI',HUSB:'INDI',WIFE:'INDI'})[tag];
+      const other=({ALIA:'INDI',ASSO:'INDI',ANCI:'SUBM',DESI:'SUBM'})[tag];
+      if(ptr&&other)pointers.push({id:ptr[1],type:other});
+      if(!ptr&&(other||tag==='SUBM'||tag==='SUBN'||(tag==='REPO'&&raw))&&!/^@(?![@#])/.test(raw))issues++;
+      if(ptr&&['SOUR','NOTE','SUBM','SUBN','REPO','OBJE'].includes(tag))pointers.push({id:ptr[1],type:tag});
+      if(tag==='SOUR'&&ptr)sourceRefs++;
+      // Under an event, an empty HUSB or WIFE is only a heading for an age.
+      if(n>1&&role){if(ptr)pointers.push({id:ptr[1],type:role});else if(raw||!['HUSB','WIFE'].includes(tag))issues++;}
+      if(n!==1)continue;
+      const fromPerson=top==='INDI'&&['FAMC','FAMS'].includes(tag);
+      const fromGroup=top==='FAM'&&['CHIL','HUSB','WIFE'].includes(tag);
+      if(!fromPerson&&!fromGroup){if(role)issues++;continue;}
+      if(!ptr){issues++;continue;}
+      const target=ptr[1];
+      if(fromGroup){
+        if(tag!=='CHIL'){
+          const which=JSON.stringify([rec,tag]);
+          if(singleRoles.has(which))issues++;
+          singleRoles.add(which);
+        }
+        const slot=JSON.stringify([rec,target]);
+        if(positions.has(slot)&&positions.get(slot)!==tag)issues++;
+        positions.set(slot,tag);
+      }
+      pointers.push({id:target,type:fromPerson?'FAM':'INDI'});
+      if(fromGroup){familyLinks++;if(tag==='CHIL')childLinks++;}
+      const key=JSON.stringify([fromPerson?'person':'family',fromPerson?rec:target,fromPerson?target:rec,tag==='CHIL'||tag==='FAMC'?'child':'partner']);
+      if(links.has(key))issues++;
+      links.add(key);
+    }
+    requireThat(version==='5.5.1' && encoding==='UTF-8','This workshop reads GEDCOM 5.5.1 marked UTF-8 only. Export a compatible copy first.');
+    requireThat(form==='LINEAGE-LINKED','This workshop reads LINEAGE-LINKED GEDCOM only. Export a compatible copy first.');
+    if(submitters!==1)issues++;
+    if(systems!==1)issues++;
+    requireThat(totals.INDI+totals.FAM+totals.SOUR>0,'No recognizable people, families, or source records in this file.');
+    for(const p of pointers)if(ids.get(p.id)!==p.type)issues++;
+    for(const link of links){
+      const [from,i,f,role]=JSON.parse(link);
+      if(!links.has(JSON.stringify([from==='person'?'family':'person',i,f,role])))issues++;
+    }
+    return {people:totals.INDI,families:totals.FAM,sources:totals.SOUR,familyLinks,childLinks,sourceRefs,issues};
+  }
+  return Object.freeze({version,preview,approve,inspect,maxBytes});
+})();
+
+const $=id=>document.getElementById(id);
+function show(id){
+ for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===id));
+ if(id!=='draft')invalidate();
+ $('checked').checked=false;refreshNotes();
+ document.body.classList.toggle('printable',id==='card'&&!$('print').disabled);
+ $('status').textContent='';
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>show(b.dataset.view);
+// Nothing is ever cut. A long entry stays whole, shows a message, and waits.
+function limit(f,n){
+ const m=document.createElement('span');m.className='over';m.hidden=true;m.setAttribute('role','alert');
+ m.textContent='This entry is longer than '+n+' characters. Nothing has been cut. Keep the full version in your notes. Here, write a shorter one and say that it is shortened. In a quotation, mark what you leave out.';
+ f.dataset.limit=n;f.after(m);
+}
+function tooLong(root){
+ let any=false;
+ for(const f of root.querySelectorAll('[data-limit]')){const over=f.value.length>Number(f.dataset.limit)&&!f.closest('label[hidden]');f.nextElementSibling.hidden=!over;f.setAttribute('aria-invalid',String(over));any=any||over}
+ return any;
+}
+for(const f of document.querySelectorAll('[data-limit]'))limit(f,f.dataset.limit);
+const names=['Title','Place and time','One detail from the record','Source and precise location','My reading','Still open'], limits=[80,110,450,340,320,240];
+const fields=names.map((name,i)=>{
+ const label=document.createElement('label'),f=document.createElement('textarea');
+ label.textContent=name+' ('+limits[i]+')';f.rows=i<2?2:3;f.id='text'+i;f.required=true;label.append(f);limit(f,limits[i]);$('fields').append(label);
+ if(i){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.id='out'+i;$('story').append(dt,dd)}
+ return f;
+});
+function render(){
+ fields.forEach((f,i)=>$(i?'out'+i:'title').textContent=f.value.trim()?f.value:(i?'—':'Your title'));
+ const long=tooLong($('fields'));
+ $('print').disabled=!($('cardOK').checked&&!long&&fields.every(f=>f.value.trim()));
+ document.body.classList.toggle('printable',!$('print').disabled);
+}
+$('fields').oninput=()=>{$('cardOK').checked=false;render()};
+$('cardOK').onchange=render;
+$('print').onclick=()=>{render();if(!$('print').disabled)window.print()};
+$('example').onclick=()=>{
+ if(fields.every(f=>!f.value))['Kit Vale in family 17','Place and year unknown','Paraphrase. Kit appears as a boarder on line 9.','Fictional census exercise, lines 8–10.','The same surname does not establish kinship.','Which record might name Kit’s parents?'].forEach((v,i)=>fields[i].value=v);
+ render();show('card');fields[0].focus()
+};
+let ticket=0;
+$('safe').onchange=()=>{ticket++;$('result').textContent='';$('file').value='';$('file').disabled=!$('safe').checked};
+$('file').onchange=async()=>{
+ const f=$('file').files[0],n=++ticket;$('result').textContent='';
+ if(!f||!$('safe').checked)return;
+ try{
+ if(f.size>GRA.maxBytes)throw Error('Choose a copy up to 2 MiB.');
+ const v=GRA.inspect(new Uint8Array(await f.arrayBuffer()));
+ if(n===ticket)$('result').textContent='Individuals '+v.people+' · Families '+v.families+' · Sources '+v.sources+' · Child links '+v.childLinks+' · Flags '+v.issues;
+ }catch(e){if(n===ticket)$('result').textContent=e.message}
+ finally{if(n===ticket)$('file').value=''}
+};
+['Person or child','Parent recorded as husband','Parent recorded as wife'].forEach((title,i)=>{
+ const row=document.createElement('fieldset');
+ row.innerHTML='<legend>'+title+'</legend><div class="two"><label>Given name<input required id="g'+i+'"></label><label>Surname<input required id="s'+i+'"></label></div><label class="check"><input type="checkbox" required id="c'+i+'">I confirmed this person is deceased or fictional and cleared for this exercise.</label>';
+ $(i?'parents':'one').append(row)
+});
+let ready=null;
+function invalidate(){
+ ready=null;$('review').hidden=true;$('approve').checked=false;$('body').textContent='';$('save').disabled=true;$('issue').textContent='';
+ $('extra').hidden=$('extra').disabled=!$('trio').checked
+}
+function input(){
+ if(!$('ged').checkValidity())throw Error('Check the required fields and permissions.');
+ const trio=$('trio').checked;
+ return {lesson:$('lesson').checked,people:(trio?[0,1,2]:[0]).map(i=>({given:$('g'+i).value,surname:$('s'+i).value,source:1,cleared:$('c'+i).checked})),families:trio?[{husband:2,wife:3,child:1,source:1,confirmed:$('roles').checked}]:[],sources:[{title:$('source').value,page:$('page').value}]}
+}
+// A changed name, source, or purpose needs its own fresh checks.
+$('ged').oninput=e=>{
+ const id=e.target.id,person=/^[gs]([012])$/.exec(id);
+ if(person)$('c'+person[1]).checked=false;
+ if(id==='lesson')for(const i of [0,1,2])$('c'+i).checked=false;
+ if(person||['source','page','trio','lesson'].includes(id))$('cite').checked=$('roles').checked=false;
+ invalidate();
+};
+$('ged').onsubmit=e=>{e.preventDefault();invalidate();try{ready=GRA.preview(input());
+ $('omissions').textContent=($('trio').checked?'Three people, two parent links, and one recorded couple.':'One person only. No family links.')+
+ ' One citation. No dates, events, other relatives, or private notes are transferred. Check the spelling, recorded roles, and locator below.'+(ready.named?' The citation names a website. Keep only the name of the site, not an address.':'');$('body').textContent=ready.body;$('review').hidden=false;$('reviewHead').focus()}catch(err){$('issue').textContent=err.message}};
+$('approve').onchange=()=>{$('save').disabled=!$('approve').checked||!ready};
+$('save').onclick=()=>{try{
+ const body=GRA.approve(input(),ready,$('approve').checked);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=$('lesson').checked?'GRAcie-practice.ged':'GRAcie-draft.ged';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ invalidate();$('status').textContent='Download requested. Check your browser and reopen the copy.'
+}catch(e){invalidate();$('issue').textContent=e.message}};
+const columns=['Record A','Record B'];
+function make(tag,parent,text){
+ const el=document.createElement(tag);
+ el.textContent=text||'';parent.append(el);return el;
+}
+function field(parent,id,label,choices){
+ const el=make(choices?'select':'textarea',make('label',parent,label));
+ el.id=id;
+ if(choices)for(const choice of choices)make('option',el,choice);
+ else {el.rows=2;limit(el,360)}
+}
+for(const [i,name] of columns.entries()){
+ const side=make('fieldset',$('sides'));make('legend',side,name);
+ field(side,'quote'+i,'Exact words or labeled paraphrase');
+ field(side,'ref'+i,'Source, page, and line or entry');
+ field(side,'who'+i,'Who supplied this fact? How did they know?');
+ field(side,'means'+i,'What this supports and what it leaves open');
+ field(side,'other'+i,'Another way to read it');
+ field(side,'fix'+i,'Correction. Earlier reading, new reading, who, when, and why');
+ field(side,'redo'+i,'Claims this correction reopens');
+}
+function addRow(){
+ const i=$('log').children.length+1;
+ if(i>10)return;
+ const row=make('fieldset',$('log'));make('legend',row,'Search '+i);
+ const grid=make('div',row);grid.className='two';
+ field(grid,'state'+i,'Status',['Choose status','Planned','Could not access','No hit in range','Results listed, not opened','Examined']);
+ field(grid,'kind'+i,'Record type',['Choose type','Census','Civil register','Church register','Court or probate','Land','Newspaper','Other']);
+ field(grid,'query'+i,'Date, collection, place, and search terms');
+ field(grid,'range'+i,'Coverage, page or image, and entry');
+ field(grid,'outcome'+i,'Result, gaps, and corrections');
+ field(grid,'next'+i,'Next question');
+ $('add').disabled=i>=10;
+}
+function refreshNotes(){
+ const short=$('short').checked, sheet=$('sheet'), val=id=>{const v=$(id).value;return v.trim()?v:''};
+ $('abstract').hidden=!short;
+ sheet.replaceChildren();
+ make('div',sheet,short?'Short version · Review before sharing':'Private working copy').className='eyebrow';
+ make('h3',sheet,short?'Research progress':val('q')||'My research question');
+ function line(title,value){
+  const p=make('p',sheet);make('strong',p,title+'  ');make('span',p,value||'Unknown');
+ }
+ let ready=short?!!val('summary'):!!val('q'), entered=false, unfinished=false;
+ const long=tooLong($('notes'));
+ if(short?$('summary').value.length>Number($('summary').dataset.limit):long)ready=false;
+ if(short)line('Summary',val('summary'));
+ else {
+  for(const [i,name] of columns.entries()){
+   if(!['quote','ref','who','means','other','fix','redo'].some(k=>val(k+i)))continue;
+   entered=true;
+   make('h3',sheet,name);
+   line('Reading',val('quote'+i));line('Source',val('ref'+i)||'[citation needed]');
+   line('Informant',val('who'+i));line('Interpretation',val('means'+i));line('Another reading',val('other'+i)||'None noted');
+   line('Correction',val('fix'+i)||'None recorded');
+   if(val('fix'+i)||val('redo'+i))line('Claims reopened',val('redo'+i)||'Not yet decided');
+  }
+  line('Other explanation',val('alternative'));line('Finding and next test',val('claim'));
+ }
+ for(let i=1;i<=$('log').children.length;i++){
+  if(!$('state'+i).selectedIndex&&!$('kind'+i).selectedIndex&&!['query','range','outcome','next'].some(k=>val(k+i)))continue;
+  if(!$('state'+i).selectedIndex||!$('kind'+i).selectedIndex){ready=false;unfinished=true;if(short)continue;}
+  entered=true;
+  line('Search '+i,val('kind'+i)+' · '+val('state'+i));
+  if(!short){
+   line('Search details',val('query'+i));line('Coverage and location',val('range'+i));
+   line('Result',val('outcome'+i));line('Next question',val('next'+i));
+  }
+ }
+ make('p',sheet,'This is a draft for human verification before use.');
+ $('unfinished').hidden=!unfinished;
+ $('printNotes').disabled=!(ready&&(short||entered)&&$('checked').checked);
+ document.body.classList.toggle('notebook',!$('desk').hidden&&!$('printNotes').disabled);
+}
+$('notes').oninput=e=>{if(e.target!==$('checked'))$('checked').checked=false;refreshNotes()};
+$('notes').onsubmit=e=>e.preventDefault();
+$('add').onclick=()=>{addRow();$('checked').checked=false;refreshNotes()};
+$('printNotes').onclick=()=>{refreshNotes();if(!$('printNotes').disabled)window.print()};
+function resetNotes(){
+ $('notes').reset();$('log').replaceChildren();addRow();$('checked').checked=false;refreshNotes();
+}
+
+function clearAll(){
+ resetNotes();
+ $('ged').reset();$('extra').hidden=$('extra').disabled=true;$('fields').reset();$('safe').checked=$('cardOK').checked=false;$('safe').onchange();invalidate();render();$('status').textContent='';show('first')
+}
+$('clear').onclick=()=>{if(confirm('Clear all entries and previews? Your saved files will remain.')){clearAll();$('status').textContent='Cleared.'}};
+window.addEventListener('pageshow',clearAll);
+</script></body></html>

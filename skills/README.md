@@ -9,8 +9,9 @@ For platform-agnostic prompts, see [Assistants](../assistants/).
 
 | Skill | Description | Status |
 | ----- | ----------- | ------ |
-| [GRAcie Community v10.5.0-rc.3](../GETTING-STARTED.md#try-gracie-community) | [Workshop](../GETTING-STARTED.md#offline-workshop) · [Chat and Knowledge ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Chat-Knowledge.zip) · [Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Agent.zip) | Free public preview |
-| [Genealogical Research Assistant](../GETTING-STARTED.md) | [Download the v9.2.1 Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) or [use the v9.2.0 Chat Edition](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) | v9.2.0 research instructions in both editions |
+| **[GRAcie v10.6.0](gracie/README.md)** | The current Genealogical Research Assistant. [Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.6.0/GRAcie-10.6.0-Agent.zip) · [Steps](../GETTING-STARTED.md#agent-skill) · [Use it in a chat instead](../GETTING-STARTED.md#chat) | **current release** |
+| [GRAcie Community v10.5.0-rc.3](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3) | Earlier preview, named `gracie-community` | superseded |
+| [GRA v9.2.1 Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1) | The v9.2.0 skill, named `gra` | superseded |
 | [GRA v9.0.0](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.0.0) | Preserved previous GRA release | previous release |
 | [Genealogy Eyes](genealogy-eyes/) | Interpret family-history images, distinguish observations from inferences, and plan the next source check. [Download v0.1.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/genealogy-eyes-v0.1.1/genealogy-eyes-skill-v0.1.1.zip) | current release |
 | [Genealogy Summarizer](genealogy-summarizer/) | Summarize a family-history document. [Download v1.0.0](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/genealogy-summarizer-skill-v1.0.0/genealogy-summarizer-skill-v1.0.0.zip) | current release |
@@ -48,18 +49,13 @@ For platform-agnostic prompts, see [Assistants](../assistants/).
 | [gedcom-creator/](gedcom-creator/) | GEDCOM 5.5.1 file generator | stable |
 | [Credit Finder v1.3.2](https://github.com/DigitalArchivst/credit-finder) | Finds who a digital work should credit, with evidence and credit wording. Separate repository, MIT licensed | experimental |
 
-## Stable GRA v9.2.0
+## Earlier GRA versions
 
-- [Agent Edition](https://github.com/DigitalArchivst/Open-Genealogy/tree/v9.2.0/skills/gra): immutable release
-  skill source.
-- [Chat Edition](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md): self-contained
-  public prompt for chat, Custom GPT, Gem, and project use.
+GRAcie v10.6.0 supersedes all of these. [How to move](../GETTING-STARTED.md#moving-from-an-older-version)
 
-## Release Artifacts
-
-- [Community source](gracie-community/README.md) and [Chat setup](../research/gracie-community/START-HERE.txt) for the v10.5 preview.
-- [Stable v9.2.0 instructions](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/skills/gra/SKILL.md) and [stable Chat](../research/research-assistant-v9.2.0-chat.md). [Follow the stable installation steps](../GETTING-STARTED.md#current-setup-paths).
-- [Earlier v10.0.0-beta.1 experiment](gra/README.md#earlier-beta) in the `gra` folder.
+- v10.5.0-rc.3 preview. [Source](gracie-community/SUPERSEDED.md) and [Chat files](../research/gracie-community/SUPERSEDED.md)
+- v10.0.0-beta.1. [Notes and source](gra/README.md#earlier-beta), in the `gra` folder
+- v9.2.0. [Agent source](https://github.com/DigitalArchivst/Open-Genealogy/tree/v9.2.0/skills/gra) and [Chat Edition](../research/research-assistant-v9.2.0-chat.md)
 
 The [v9.0.0 release](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v9.0.0)
 and all retained v8.5 compatibility paths remain available.

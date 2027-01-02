@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD033 -->
+
 # Open-Genealogy
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -9,48 +11,44 @@ follow the Genealogical Proof Standard (GPS). For genealogists at every level �
 hobbyists exploring their first census record to credentialed professionals
 managing client work.
 
-## Get started with the Genealogical Research Assistant
+## Start here: GRAcie v10.6.0
 
-### GRAcie Community v10.5.0-rc.3 · Free public preview
+**GRAcie is a free research assistant for family historians.** It is the current version of Steve Little's Genealogical Research Assistant (GRA). You don't need to be a programmer, and you don't need a GitHub account.
 
-**Two people share a last name and a household. Are they related?** Try a three-line census puzzle before you trust an AI answer. You can start without a GitHub account, an AI subscription, or a family tree.
+**Two people share a last name and a household. Are they related?** Try a three-line census puzzle before you trust an AI answer.
 
-1. **[Try the offline workshop](GETTING-STARTED.md#offline-workshop)** to solve the puzzle and compare your reading. No AI required.
-2. **[Use Chat and Knowledge](GETTING-STARTED.md#community-chat)** with ChatGPT, Claude, or Gemini. Get instructions and four guides.
-3. **[Install the Agent Skill](GETTING-STARTED.md#community-agent)** for the full kit, including the workshop and optional local family file tools.
+| I want to… | Get this |
+| --- | --- |
+| **Practice reading a record, with no AI** | [Download the Workshop page](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.6.0/GRAcie-10.6.0-Workshop.html), then double-click it to open it in your browser. [Steps](GETTING-STARTED.md#offline-workshop) |
+| **Use ChatGPT, Claude, Gemini, or another AI chat** | [Open the instructions to copy](https://github.com/DigitalArchivst/Open-Genealogy/blob/v10.6.0/research/gracie/GRAcie-Chat.txt), or [download the Chat ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.6.0/GRAcie-10.6.0-Chat-Knowledge.zip) with five guides. [Steps](GETTING-STARTED.md#chat) |
+| **Add it to an app that installs skills**, such as Claude Code or Codex | [Download the Agent ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.6.0/GRAcie-10.6.0-Agent.zip). [Steps](GETTING-STARTED.md#agent-skill) |
 
-[Compare the preview downloads](GETTING-STARTED.md#try-gracie-community) · [Preview notes and checksums](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3) · [Stable downloads](#start-with-gra-v920)
+**Not sure?** Start with the Workshop. The [Getting Started guide](GETTING-STARTED.md) explains each step in plain language.
 
-You choose the records and check the conclusions. Use fictional examples or permitted excerpts about people known to be deceased. Keep private details and trees out of hosted AI services. Check every citation against the record yourself.
+**Before you share a record with an AI service,** use fictional examples or permitted excerpts about people you know are deceased. Leave out private details, and never upload a family tree file. Check every citation against the record yourself.
 
-### Start With GRA v9.2.0
+[What has been tested](GETTING-STARTED.md#what-has-been-tested) · [Release notes and known issues](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.6.0) · [Two public records to try](GETTING-STARTED.md#try-it-with-two-public-records)
 
-**Prefer a stable version for everyday work? Start with Chat v9.2.0.** [Open the Chat instructions](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) or [download them as text](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md). Copy all the instructions and paste them into a new conversation.
+<a id="start-with-gra-v920"></a>
 
-**Does your app support Agent Skills?** [Download the Agent ZIP v9.2.1](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) and [follow the installation steps](GETTING-STARTED.md#agent-skill). Seeing v9.2.0 inside the ZIP is expected. GitHub marks v9.2.0 as Latest because v9.2.1 changed only the packaging. [Compare checksums by filename](GETTING-STARTED.md#check-your-download) or [check the release notes](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/gra-agent-packager-v9.2.1).
+### Used an older version?
 
-**Try it with two public records.** Once you have set up Chat or Agent, [compare a birth index and a passenger list](GETTING-STARTED.md#try-it-with-two-public-records). Do both entries refer to the same child? What can they tell you about his mother?
+**v10.6.0 replaces v9.2 and the v10.5 preview.** [How to move](GETTING-STARTED.md#moving-from-an-older-version) · [Every earlier version and its downloads](GETTING-STARTED.md#earlier-versions)
 
-**Looking for an older experiment?** The [v10.0.0-beta.1 guide](skills/gra/README.md#earlier-beta) covers supervised local searches and quotation checks. Community takes a different approach. You direct the research and verify the results.
-
-GRA v8.5, v8, and v7 remain available under the documented
-[compatibility and history route](research/README.md#compatibility-and-history).
+Your older copy still works, and no older release has been removed.
 
 ## What's Here
 
-- **[GRAcie Community v10.5.0-rc.3](GETTING-STARTED.md#try-gracie-community)** · Free preview with a workshop, Chat, and an Agent Skill
+- **[GRAcie v10.6.0](GETTING-STARTED.md#start-with-gracie-v106)** · The current Genealogical Research Assistant, with an offline Workshop, Chat, and an Agent Skill
 - **[Trifecta Complete Reference](reference/trifecta/)**
-  - Description: Full guide to one genealogist, two AI assistants, one folder, and GRA v9.2
+  - Description: Full guide to one genealogist, two AI assistants, one folder, and GRA v9.2, the version current when it was written
   - Start Here: [Reference guide and chatbot-accessible Markdown](reference/trifecta/README.md)
 - **[Genealogy AI Starter Workspace](genealogy-ai-starter-workspace/)**
   - Description: Project-folder starter kit for Codex, Claude Code, and Cowork
   - Start Here: [README.md](genealogy-ai-starter-workspace/README.md)
 - **[Research](research/)**
-  - Description: Stable GRA v9.2.0 Chat Edition plus retained research history
-  - Start Here: [v9.2.0 Chat Edition](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md)
-- **[GRA Agent Skill](GETTING-STARTED.md#agent-skill)**
-  - Description: GRA v9.2.1 Agent ZIP with the v9.2.0 research instructions and supporting references
-  - Start Here: [Install the Agent Skill](GETTING-STARTED.md#agent-skill)
+  - Description: GRAcie Chat instructions, plus every earlier research prompt
+  - Start Here: [Research folder guide](research/README.md)
 - **[Transcription](transcription/)**
   - Description: Diplomatic transcription for handwritten documents
   - Start Here: [ocr-htr-v08.md](transcription/ocr-htr-v08.md)
@@ -95,11 +93,11 @@ GRA v8.5, v8, and v7 remain available under the documented
 
 ## Quick Start
 
-1. Read the privacy and living-person boundary above.
-2. Choose the Agent ZIP or the Chat Edition above.
-3. Follow the [Getting Started guide](GETTING-STARTED.md) for your edition.
-4. Provide only material you are comfortable processing with the selected tool.
-5. Verify the resulting analysis against the records.
+1. Read the note above about sharing records.
+2. Choose the Workshop, Chat, or the Agent ZIP.
+3. Follow the matching steps in the [Getting Started guide](GETTING-STARTED.md).
+4. Share only material you are comfortable sending to that service.
+5. Check the answer against the records.
 
 New here? The [Getting Started guide](GETTING-STARTED.md) walks through setup,
 first use, and common workflows.
