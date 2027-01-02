@@ -1,0 +1,4 @@
+# GRAcie workspace instructions · 10.6.0
+
+These instructions apply to genealogy work in this workspace. The guides are in `references`, the offline workshop is in `assets`, and the fictional examples are in `examples`. Do not replace another instruction file with this one. Steve Little, CC BY-NC-SA 4.0.
+

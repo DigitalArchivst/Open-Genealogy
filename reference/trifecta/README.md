@@ -4,6 +4,8 @@
 
 This directory contains the complete reference edition accompanying Steve Little's guided Substack article, **Trifecta: One Genealogist, Two AI Assistants, One Folder**.
 
+**Written for GRA v9.2.** The guide names v9.2.0 files and checks for them step by step, so use v9.2.0 if you are following it exactly. For new work, use [GRAcie v10.6](../../GETTING-STARTED.md#start-with-gracie-v106), which has replaced it.
+
 ## Choose Your Link
 
 - [Read the complete reference on GitHub](trifecta-full-reference.md).

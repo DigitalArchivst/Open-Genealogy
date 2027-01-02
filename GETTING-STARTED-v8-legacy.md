@@ -4,17 +4,13 @@
 > **Frozen historical guide.** This is the GRA v8 Getting Started guide from
 > release commit `bf9b9e468b5adcdd220234352378f0a1dc4ae7b7`, preserved for
 > readers following older articles and links. It is not current setup guidance.
-> See the [GRAcie Community preview](GETTING-STARTED.md#try-gracie-community)
-> or [stable GRA v9](GETTING-STARTED.md#start-with-gra-v920) for current setup.
+> See [GRAcie v10.6](GETTING-STARTED.md#start-with-gracie-v106) for current setup.
 > Historical references below to "GPS-compliant" AI are superseded: AI can be
 > designed to follow or align with GPS, but only a human researcher can judge
 > and take responsibility for genealogical conclusions.
 > **Legacy GRA guide:** Part 3 documents GRA v8 and remains available for
 > readers following older articles and links. The current release is
-> [GRA v9.2.0 Skill Edition](https://github.com/DigitalArchivst/Open-Genealogy/tree/v9.2.0/skills/gra/),
-> with a generated
-> [chat edition](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) for Custom GPTs,
-> Gems, and copy-paste use.
+> [GRAcie v10.6.0](GETTING-STARTED.md#start-with-gracie-v106).
 
 A guide for genealogists—from hobbyists to credentialed professionals—who want
 to use AI tools that follow professional standards. This guide covers GitHub

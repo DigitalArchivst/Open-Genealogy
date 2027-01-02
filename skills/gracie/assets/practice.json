@@ -1,0 +1,74 @@
+{
+  "practice": true,
+  "people": [
+    {
+      "given": "Éva",
+      "surname": "Wren",
+      "source": 1,
+      "status": "fictional",
+      "cleared": true
+    },
+    {
+      "given": "Joël",
+      "surname": "Wren",
+      "source": 1,
+      "status": "fictional",
+      "cleared": true
+    },
+    {
+      "given": "Anne",
+      "surname": "Grove",
+      "source": 1,
+      "status": "fictional",
+      "cleared": true
+    },
+    {
+      "given": "Léo",
+      "surname": "Grove",
+      "source": 2,
+      "status": "fictional",
+      "cleared": true
+    },
+    {
+      "given": "Inès",
+      "surname": "Vale",
+      "source": 2,
+      "status": "fictional",
+      "cleared": true
+    }
+  ],
+  "families": [
+    {
+      "husband": 2,
+      "wife": 3,
+      "children": [
+        1
+      ],
+      "source": 1,
+      "explicitRoles": true,
+      "noConflict": true
+    },
+    {
+      "husband": 4,
+      "wife": 5,
+      "children": [
+        3
+      ],
+      "source": 2,
+      "explicitRoles": true,
+      "noConflict": true
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fictional practice register",
+      "page": "Leaf 1, entry 1",
+      "checked": true
+    },
+    {
+      "title": "Fictional practice register",
+      "page": "Leaf 2, entry 1",
+      "checked": true
+    }
+  ]
+}

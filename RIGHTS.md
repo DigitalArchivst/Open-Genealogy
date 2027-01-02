@@ -19,6 +19,7 @@ For a shorter navigation guide, see the [Rights and License Matrix](docs/RIGHTS-
 | Path or material | Status | Exact identifier and URL | Reuse scope |
 | --- | --- | --- | --- |
 | Steve-authored portions of `**/*`, except as listed below | Repository baseline | `CC-BY-NC-SA-4.0`; <https://creativecommons.org/licenses/by-nc-sa/4.0/> | Attribution required; noncommercial use only; adaptations must use compatible ShareAlike terms. Third-party material is excluded. |
+| GRAcie v10.6 files under `skills/gracie/**` and `research/gracie/**` | Same as baseline | `CC-BY-NC-SA-4.0` with [full terms](skills/gracie/LICENSE) | Applies only to Steve-authored portions. |
 | Community files under `skills/gracie-community/**` and `research/gracie-community/**` | Same as baseline | `CC-BY-NC-SA-4.0` with [full terms](skills/gracie-community/LICENSE) | Applies only to Steve-authored portions. |
 | Earlier GRA materials under `skills/gra/**`, except the two restored legacy paths below | Same as baseline | `CC-BY-NC-SA-4.0`; local full terms at `skills/gra/LICENSE` | Applies only to Steve-authored portions. |
 | `gpt-configs/open-geneagpt-v0.4.txt`; `gpt-configs/website-frontend-v3.txt` | Preserved local exception | `CC-BY-4.0`; <https://creativecommons.org/licenses/by/4.0/> | The files say "Creative Commons 4.0 Attribution License." That declaration supplies version and license elements clearly enough to map to the SPDX identifier without changing the files. |

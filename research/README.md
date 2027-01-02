@@ -2,9 +2,9 @@
 
 # Genealogical Research Assistant and research archive
 
-**[GRAcie Community v10.5.0-rc.3](../GETTING-STARTED.md#try-gracie-community)** is the free public preview. [Compare two records offline](../GETTING-STARTED.md#offline-workshop), [download Chat and Knowledge](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.5.0-rc.3/GRAcie-10.5.0-rc.3-Chat-Knowledge.zip), or [install the Agent Skill](../GETTING-STARTED.md#community-agent). [Read the Chat instructions](gracie-community/GRAcie-Chat.txt) and [setup notes](gracie-community/START-HERE.txt) here.
+**[GRAcie v10.6.0](../GETTING-STARTED.md#start-with-gracie-v106) is the current version.** [Read or copy the Chat instructions](gracie/GRAcie-Chat.txt), [download the Chat ZIP](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v10.6.0/GRAcie-10.6.0-Chat-Knowledge.zip) with five guides, or [follow the steps](../GETTING-STARTED.md#chat).
 
-For everyday research, use the [stable GRA v9 downloads](../GETTING-STARTED.md#start-with-gra-v920). The [earlier v10.0.0-beta.1 experiment](../skills/gra/README.md#earlier-beta) has different tools. Older prompts remain available for historical use.
+The other prompts in this folder are older. They stay here so that links in articles and classes keep working.
 
 ## Safety Before Upload
 
@@ -15,24 +15,21 @@ or other sensitive details. If a record is too sensitive for the service you
 choose, do not send it. AI output is draft analysis: the human genealogist
 verifies records, citations, reasoning, and conclusions.
 
-## Stable GRA v9.2.0
+## Superseded versions 9 and 10
 
-Choose the edition that matches how you work:
-
-| Choose | Best for | Start here |
+| Version | File here | Status |
 | --- | --- | --- |
-| **Agent Skill** | An app that accepts an Agent Skill ZIP or folder | [Download the v9.2.1 ZIP with the v9.2.0 runtime](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/gra-agent-packager-v9.2.1/gra-skill-v9.2.1.zip) · [Installation steps](../GETTING-STARTED.md#agent-skill) |
-| **Chat Edition** | Custom GPTs, Gems, projects, and ordinary copy-paste chat | Direct [v9.2.0 chat download](https://github.com/DigitalArchivst/Open-Genealogy/releases/download/v9.2.0/research-assistant-v9.2.0-chat.md) and immutable [repository artifact](https://github.com/DigitalArchivst/Open-Genealogy/blob/v9.2.0/research/research-assistant-v9.2.0-chat.md) |
+| v10.5.0-rc.3 | [Chat files](gracie-community/SUPERSEDED.md) | Superseded by v10.6.0 |
+| v10.0.0-beta.1 | [research-assistant-v10.0.0-beta.1-chat.md](research-assistant-v10.0.0-beta.1-chat.md) | Superseded by v10.6.0 |
+| v9.2.0 | [research-assistant-v9.2.0-chat.md](research-assistant-v9.2.0-chat.md) | Superseded by v10.6.0 |
+| v9.0.0 | [research-assistant-v9.0.0-chat.md](research-assistant-v9.0.0-chat.md) | Superseded |
 
-Both editions use the same v9.2.0 methodology. The Agent Skill adds agent-only
-features where the client supports them; the Chat Edition is the self-contained
-copy-paste form. Installation behavior varies by client; do not assume that an
-Agent Skills ZIP installs the same way in every client.
+[Every earlier download and its setup guide](../GETTING-STARTED.md#earlier-versions)
 
 ## Compatibility And History
 
 The following files are preserved. They are not the current GRA recommendation.
-Their historical language and behavior may differ from v9, including its
+Their historical language and behavior may differ from v10.6, including its
 current privacy, human-verification, and GPS-alignment boundaries.
 
 ### v8.5 Compatibility Files

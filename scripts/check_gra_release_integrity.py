@@ -2,10 +2,10 @@
 """Smoke-test a published GRA release without mutating its assets.
 
 The check deliberately resolves one exact version tag (stable ``vX.Y.Z`` or
-prerelease ``vX.Y.Z-beta.N`` or ``vX.Y.Z-rc.N``). It compares the two expected GRA assets
+prerelease ``vX.Y.Z-beta.N`` or ``vX.Y.Z-rc.N``). It compares the expected GRA assets
 with GitHub's release metadata and with the integrity text printed in the
 release notes, enforces prerelease status consistency for RC tags, downloads
-and hashes both assets, validates historical Agent and Chat formats or the pinned pair of Community ZIPs, and rejects public documentation that routes readers through
+and hashes every asset, validates historical Agent and Chat formats or the pinned GRAcie files, and rejects public documentation that routes readers through
 the repository-wide ``/releases/latest`` alias.
 """
 
@@ -36,9 +36,21 @@ from validate_gra_skill_zip import (
 )
 
 
-# Public preview downloads use two ZIPs. Pin complete reviewed bytes by exact tag
+# GRAcie releases pin the complete reviewed bytes of every asset by exact tag
 # so later default-branch development cannot silently change a published release.
-COMMUNITY_ZIPS = {
+GRACIE_FILES = {
+    "v10.6.0": {
+        "GRAcie-10.6.0-Agent.zip":
+            "e29f57318bbcb652268446fb226833713170b49aac32aa3a270833794d972542",
+        "GRAcie-10.6.0-Chat-Knowledge.zip":
+            "383f5550f9ccd25a5ab6440f4ee0a73d434b0a2fa494f477003d615664176f30",
+        "GRAcie-10.6.0-Portable-Suite.zip":
+            "0cbffbd06061f0e602ed35eb98ca6c7851814f32609abdda087c511b3da1c714",
+        "GRAcie-10.6.0-Workshop.html":
+            "3fd86877acb15bcbfb01b48e6f5dd1b5ca2f56792f81cc5a2f9ee0c548dc7b81",
+        "SHA256SUMS.txt":
+            "0f6b3b008097806529a8408669eb5a301335ec178eee516395fb247347d2ec15",
+    },
     "v10.5.0-rc.3": {
         "GRAcie-10.5.0-rc.3-Agent.zip":
             "b1689b08c9041d79310c168af5d885cd7c76bcc63d2773b59ee4df91162a6842",
@@ -92,12 +104,11 @@ def version_from_tag(tag: str) -> str:
     return match.group("version")
 
 
-def expected_asset_names(tag: str) -> tuple[str, str]:
-    """Derive the required Agent and Chat asset names from the exact tag."""
+def expected_asset_names(tag: str) -> tuple[str, ...]:
+    """Return the pinned GRAcie names, or derive the older Agent and Chat names."""
     version = version_from_tag(tag)
-    if tag in COMMUNITY_ZIPS:
-        agent, chat = COMMUNITY_ZIPS[tag]
-        return agent, chat
+    if tag in GRACIE_FILES:
+        return tuple(GRACIE_FILES[tag])
     return (
         f"gra-skill-v{version}.zip",
         f"research-assistant-v{version}-chat.md",
@@ -439,10 +450,9 @@ def verify_paired_release_assets(
     downloaded: dict[str, Path],
     stage_root: Path,
 ) -> dict[str, IntegrityRecord]:
-    """Validate release metadata, notes, paired asset digests, and contents."""
+    """Validate release metadata, notes, asset digests, and contents."""
     version = version_from_tag(tag)
-    agent_name, chat_name = expected_asset_names(tag)
-    asset_names = (agent_name, chat_name)
+    asset_names = expected_asset_names(tag)
 
     assert_no_public_latest_release_references(source_root)
     validate_release_metadata(release, tag)
@@ -455,18 +465,19 @@ def verify_paired_release_assets(
             raise ReleaseIntegrityError(f"Downloaded asset is missing: {name}")
         assert_download_matches(downloaded[name], metadata[name])
 
-    if tag in COMMUNITY_ZIPS:
+    if tag in GRACIE_FILES:
         # The builder tests bind these digests to reviewed files and shared guides.
-        # Never extract a downloaded Community archive to verify its content.
+        # Never extract a downloaded GRAcie archive to verify its content.
         assets = release["assets"]
         if (len(assets) != len(asset_names)
                 or any(not isinstance(asset, dict) for asset in assets)):
-            raise ReleaseIntegrityError("Expected exactly the two Community ZIPs")
-        for name, pinned in COMMUNITY_ZIPS[tag].items():
+            raise ReleaseIntegrityError(f"Expected exactly {len(asset_names)} files")
+        for name, pinned in GRACIE_FILES[tag].items():
             if metadata[name].sha256 != pinned:
-                raise ReleaseIntegrityError(f"Unreviewed Community ZIP: {name}")
+                raise ReleaseIntegrityError(f"Unreviewed GRAcie file: {name}")
         return metadata
 
+    agent_name, chat_name = asset_names
     validate_agent_zip(downloaded[agent_name], version, stage_root)
     validate_chat_artifact(downloaded[chat_name], version)
     return metadata

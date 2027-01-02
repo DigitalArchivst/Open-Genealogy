@@ -1,0 +1,4 @@
+interface:
+  display_name: "GRAcie 10.6.0"
+  short_description: "Read family records and weigh evidence together"
+  default_prompt: "Use $gracie to help me test one parent-child link using a record I provide."

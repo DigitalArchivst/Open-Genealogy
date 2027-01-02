@@ -1,0 +1,68 @@
+{
+  "view": "group",
+  "people": [
+    {
+      "id": "reg",
+      "status": "deceased",
+      "given": "Élin",
+      "surname": "Vale",
+      "source": {
+        "title": "Fictional register A",
+        "page": "Folio 4, lines 3-4"
+      }
+    },
+    {
+      "id": "ferry",
+      "status": "deceased",
+      "given": "Élin",
+      "surname": "Vale",
+      "source": {
+        "title": "Fictional ferry list C",
+        "page": "Page 7, line 6"
+      },
+      "candidate": true
+    },
+    {
+      "id": "child",
+      "status": "deceased",
+      "given": "Ren",
+      "surname": "Vale",
+      "source": {
+        "title": "Fictional register A",
+        "page": "Folio 4, line 4"
+      },
+      "conflict": [
+        {
+          "date": "1842",
+          "source": {
+            "title": "Fictional school list B",
+            "page": "Page 2, line 8"
+          }
+        },
+        {
+          "date": "1843",
+          "source": {
+            "title": "Fictional chapel index D",
+            "page": "Card 9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exclude",
+      "status": "unknown"
+    }
+  ],
+  "families": [
+    {
+      "wife": "reg",
+      "children": [
+        "child"
+      ],
+      "source": {
+        "title": "Fictional register A",
+        "page": "Folio 4, lines 3-4"
+      }
+    }
+  ]
+}

@@ -1,9 +1,8 @@
 # Open-Genealogy: Annotated Index
 
 > **Historical annotated guide.** This document describes a pre-v9 catalog and
-> is retained for context, not as a current tool chooser. See the
-> [GRAcie Community v10.5.0-rc.3 preview](GETTING-STARTED.md#try-gracie-community) or
-> [stable GRA v9](README.md#start-with-gra-v920), and
+> is retained for context, not as a current tool chooser. See
+> [GRAcie v10.6](GETTING-STARTED.md#start-with-gracie-v106), and
 > use [INDEX.md](INDEX.md) for the current catalog. File counts, lifecycle
 > labels, and recommendations below may be stale.
 
@@ -65,7 +64,7 @@ instructions, preventing manipulation through embedded commands. Version 8
 represents the culmination of iterative refinement across six major versions,
 balancing comprehensiveness against token efficiency. A compact variant (147
 lines) preserves core functionality for context-limited models while sacrificing
-detailed examples. The stable v9.2.0 release provides
+detailed examples. The later v9.2.0 release, now superseded, provides
 [agent and generated chat editions](https://github.com/DigitalArchivst/Open-Genealogy/tree/v9.2.0/skills/gra/)
 from one methodology source.
 

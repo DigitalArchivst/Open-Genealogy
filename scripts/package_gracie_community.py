@@ -34,12 +34,12 @@ def read_member(root: Path, path: Path) -> bytes:
     return data
 
 
-def archive(files: dict[str, bytes]) -> bytes:
+def archive(files: dict[str, bytes], date=(2026, 12, 28, 0, 0, 0)) -> bytes:
     """Store verbatim, independent of the machine's clock, permissions, and zlib."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         for name, data in sorted(files.items()):
-            info = zipfile.ZipInfo(name, (2026, 12, 28, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data, compress_type=zipfile.ZIP_STORED)

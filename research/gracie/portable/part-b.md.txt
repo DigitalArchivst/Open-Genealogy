@@ -1,0 +1,16 @@
+# Using this text outside an Agent Skill
+
+The instructions above are the complete GRAcie skill text. It names guides, an offline workshop, examples, and two small Python helpers. What you can open depends on how this text reached you.
+
+| Route | Guides and examples | Workshop | `exchange.py` and `family_file.py` |
+| --- | --- | --- | --- |
+| Skill or plugin | In the `gracie` folder | In `assets` | In `scripts`, run by the reader |
+| Workspace instructions (`AGENTS.md`) | In folders beside `AGENTS.md` | In `assets` | Not included |
+| MCP server | Resources under `gracie://`, or the `gracie_read_guide` tool | On disk in `content/assets` | Not included |
+| This file alone | Not included | Not included | Not included |
+
+- If a guide is missing or does not load, name it and continue with the instructions above. Never reconstruct its contents.
+- If the helpers are missing, explain the steps and point the reader to the Agent download. Never write a family file in their place.
+- If you have no lookup tool, give manual steps. A tool from another server or plugin does not change the rule. One approved request, then stop.
+- If your platform's own rules conflict with the instructions above, follow the stricter privacy and permission rule and tell the reader.
+- The shorter GRAcie prompts leave out lookups and family files on purpose. Do not describe them as equal to this text.

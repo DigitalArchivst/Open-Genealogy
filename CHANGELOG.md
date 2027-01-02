@@ -1,8 +1,21 @@
 # Changelog
 
+## GRAcie v10.6.0 · January 2027
+
+**The recommended version.** It replaces GRA v9.2 and the v10.5.0-rc.3 preview. [Start here](GETTING-STARTED.md#start-with-gracie-v106) · [Release notes, downloads, and known issues](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.6.0) · [Moving from an older version](GETTING-STARTED.md#moving-from-an-older-version)
+
+- The name is now GRAcie, and the skill is `gracie`.
+- The offline Workshop is a single page to download. It needs no account and no AI.
+- Chat and the Agent Skill share five guides. A new one covers a small family file export that you check and save yourself.
+- GRAcie asks before each online lookup, makes one, and stops.
+- GRAcie answers general questions about DNA evidence and its risks. It does not analyze matches. Version 9.2 could weigh a match's shared total beside your records.
+- A correction keeps the earlier reading and names the claims it reopens.
+- A Portable Suite adds a Claude Code plugin, an MCP server, workspace instructions, and three shorter prompts.
+- Every earlier release, download, and file stays in place.
+
 ## GRAcie Community v10.5.0-rc.3 · Free public preview
 
-[Try the workshop, Chat, or Agent Skill](GETTING-STARTED.md#try-gracie-community) · [Downloads and checksums](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3)
+*Superseded by v10.6.0.* [Setup guide from that release](https://github.com/DigitalArchivst/Open-Genealogy/blob/v10.5.0-rc.3/GETTING-STARTED.md#try-gracie-community) · [Downloads and checksums](https://github.com/DigitalArchivst/Open-Genealogy/releases/tag/v10.5.0-rc.3)
 
 - Compare conflicting records, record searches, and draft a family page in an offline workshop.
 - Use four guides in both editions. Try local GEDCOM exercises with the Agent kit.
@@ -10,6 +23,8 @@
 - Keep v9.2.0 as the stable product and v9.2.1 as the stable Agent package.
 
 ## v10.0.0-beta.1 · Auto-research and self-verification
+
+*Superseded by v10.6.0, which leaves these two features out.*
 
 The beta can follow a clue into a second record, record what it
 found, and leave a checkpoint for another session. Set a question, the sources
@@ -25,8 +40,8 @@ quotation still needs an assessment of the person, the claim, independent
 sources and conflicting evidence. Conclusions remain drafts for the family
 historian to review.
 
-The recommended stable downloads are the v9.2.1 Agent ZIP and v9.2.0 Chat
-Edition. [Getting Started](GETTING-STARTED.md)
+At that time the recommended downloads were the v9.2.1 Agent ZIP and v9.2.0 Chat
+Edition.
 
 ## Agent packager v9.2.1 — 2026-11-26
 

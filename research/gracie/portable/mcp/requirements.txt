@@ -1,0 +1,2 @@
+# The version tested with GRAcie 10.6.0. It needs Python 3.11 or later.
+mcp==2.4.1

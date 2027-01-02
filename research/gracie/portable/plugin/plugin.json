@@ -1,0 +1,9 @@
+{
+  "name": "gracie",
+  "version": "10.6.0",
+  "description": "Family history research with the reader in charge. Reads supplied records, weighs conflicting evidence, and helps prepare a small reviewed GEDCOM 5.5.1 selection.",
+  "author": { "name": "Steve Little" },
+  "homepage": "https://github.com/DigitalArchivst/Open-Genealogy",
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": ["genealogy", "family history", "genealogical proof standard", "gedcom"]
+}
